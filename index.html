@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b1e">
+  <meta name="description" content="Visual360 — онлайн-навчання 3D-візуалізації у 3ds Max та Corona Renderer">
+  <title>Visual360 — професія 3D-візуалізатора</title>
+  <link rel="preconnect" href="https://static.tildacdn.one">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="page-intro" id="pageIntro" aria-hidden="true" hidden>
+    <div class="page-intro__mark"><span>360°</span><strong>Visual</strong></div>
+    <div class="page-intro__line"><i></i></div>
+    <small>render your future</small>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9.5 5 5 5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-support" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M6 17H5a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h1ZM18 17h1a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2h-1ZM18 17c0 2-2 3-5 3"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.7 6 4 9.3 10 10-6 .7-9.3 4-10 10-.7-6-4-9.3-10-10 6-.7 9.3-4 10-10Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 5-2 1.5a15 15 0 0 0 5.5 5.5l1.5-2 5 1.5v3c0 2-1.5 3.5-3.5 3.5C10 21 3 14 3 6.5 3 4.5 4.5 3 6.5 3Z"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v7H4V6h7"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Visual360, на головну">
+        <img src="https://static.tildacdn.one/tild3865-3437-4235-a165-666165653132/Visual_360.png" alt="Visual360" width="104" height="104">
+      </a>
+      <nav class="desktop-nav" aria-label="Головна навігація">
+        <a href="#profession">Професія</a>
+        <a href="#program">Програма</a>
+        <a href="#formats">Формати</a>
+        <a href="#stories">Історії</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="header-cta" type="button" data-open-lead data-interest="Консультація">Обрати навчання <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="menu-button" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileMenu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобільна навігація" aria-hidden="true">
+    <div class="mobile-menu__top"><span>Навігація</span><button type="button" aria-label="Закрити меню"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <a href="#profession">Професія <span>01</span></a>
+    <a href="#program">Програма <span>02</span></a>
+    <a href="#formats">Формати <span>03</span></a>
+    <a href="#stories">Історії <span>04</span></a>
+    <a href="#faq">Запитання <span>05</span></a>
+    <button class="button button--gold" type="button" data-open-lead data-interest="Навчання">Залишити заявку</button>
+  </nav>
+  <div class="menu-scrim" hidden></div>
+  <nav class="section-rail" aria-label="Швидка навігація">
+    <a href="#profession" data-section-link="profession"><span>Професія</span><i></i></a>
+    <a href="#program" data-section-link="program"><span>Програма</span><i></i></a>
+    <a href="#formats" data-section-link="formats"><span>Формати</span><i></i></a>
+    <a href="#stories" data-section-link="stories"><span>Історії</span><i></i></a>
+    <a href="#faq" data-section-link="faq"><span>FAQ</span><i></i></a>
+  </nav>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy reveal is-visible">
+          <p class="kicker"><span></span> Онлайн-курс 3ds Max + Corona Renderer</p>
+          <h1 id="heroTitle">Створи кар’єру<br>у <em>3D-візуалізації</em></h1>
+          <p class="hero-lead">Від першого об’єкта до портфоліо та пошуку замовлень. Короткі уроки, практика й підтримка кураторів.</p>
+          <div class="hero-actions">
+            <button class="button button--gold magnetic" type="button" data-open-lead data-interest="Навчання з нуля">Підібрати формат <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <a class="video-link" href="https://www.youtube.com/watch?v=ty0Z02XF50I" target="_blank" rel="noreferrer" data-video="ty0Z02XF50I" data-video-title="Хто такий 3D-візуалізатор"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span> Дивитися про професію</a>
+          </div>
+          <ul class="hero-facts" aria-label="Ключові особливості">
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span><strong>5–10 хв</strong> один урок</span></li>
+            <li><svg aria-hidden="true"><use href="#i-support"/></svg><span><strong>ПН–ПТ</strong> підтримка кураторів</span></li>
+            <li><svg aria-hidden="true"><use href="#i-monitor"/></svg><span><strong>1 рік</strong> доступу до курсу</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal is-visible" data-delay="120" id="heroVisual">
+          <div class="scene-card" id="sceneCard">
+            <img class="scene-card__render" src="https://static.tildacdn.one/tild6139-6264-4733-b164-386362663636/imgonline-com-ua-Aut.jpg" alt="Фотореалістична 3D-візуалізація дитячої кімнати" width="1600" height="944">
+            <div class="scene-card__ui scene-card__ui--top"><span class="live-dot"></span> Corona render <strong>00:42</strong></div>
+            <div class="scene-card__ui scene-card__ui--bottom"><span>Interior / 08</span><strong>1920 × 1080</strong></div>
+            <div class="focus-corner focus-corner--tl"></div><div class="focus-corner focus-corner--tr"></div><div class="focus-corner focus-corner--bl"></div><div class="focus-corner focus-corner--br"></div>
+          </div>
+          <img class="hero-person" src="https://static.tildacdn.one/tild6537-3434-4363-a330-343934323839/_1.png" alt="Співзасновник Visual360 працює за ноутбуком" width="1638" height="1936">
+          <div class="floating-card floating-card--students"><strong>12 000+</strong><span>випускників*</span></div>
+          <div class="floating-card floating-card--countries"><strong>16</strong><span>країн у портфоліо студії*</span></div>
+          <span class="orbit orbit--one" aria-hidden="true"></span><span class="orbit orbit--two" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="hero-foot container"><span>* За даними Visual360</span><a href="#profession">Дослідити програму <i></i></a></div>
+    </section>
+
+    <section class="software-strip" aria-label="Програми курсу">
+      <div class="container software-list">
+        <span>3ds Max</span><i></i><span>Corona Renderer</span><i></i><span>Photoshop</span><i></i><span>Fusion Studio</span><i></i><span>Premiere Pro</span>
+      </div>
+    </section>
+
+    <section class="proof section" aria-labelledby="proofTitle">
+      <div class="container">
+        <div class="section-intro reveal">
+          <p class="kicker kicker--dark"><span></span> Досвід, який можна перевірити</p>
+          <h2 id="proofTitle">Вчимо на реальних<br><em>робочих процесах</em></h2>
+          <p>Visual360 поєднує досвід студії та навчальну програму: від технічної бази до комунікації з клієнтами.</p>
+        </div>
+        <div class="stats-grid" id="statsGrid">
+          <article class="stat-card reveal"><strong data-count="11">0</strong><span>років у 3D-візуалізації</span><small>досвід студії</small></article>
+          <article class="stat-card reveal" data-delay="70"><strong data-count="40580" data-suffix="+">0</strong><span>виконаних візуалізацій</span><small>за даними Visual360</small></article>
+          <article class="stat-card reveal" data-delay="140"><strong data-count="12000" data-suffix="+">0</strong><span>випускників</span><small>за даними Visual360</small></article>
+          <article class="stat-card stat-card--accent reveal" data-delay="210"><strong data-count="570">0</strong><span>дизайнерів у мережі</span><small>потенційні робочі зв’язки</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="profession section" id="profession" aria-labelledby="professionTitle">
+      <div class="container profession-layout">
+        <div class="profession-copy reveal">
+          <p class="kicker"><span></span> Професія</p>
+          <h2 id="professionTitle">Навичка, що перетворює ідею <em>на простір</em></h2>
+          <p>3D-візуалізатор створює фотореалістичні зображення інтер’єрів за кресленнями й референсами дизайнера.</p>
+          <a class="text-button" href="https://www.youtube.com/watch?v=bFjq2q_dK-Y" target="_blank" rel="noreferrer" data-video="bFjq2q_dK-Y" data-video-title="Шляхи розвитку 3D-візуалізатора">Дізнатися про кар’єрні шляхи <svg aria-hidden="true"><use href="#i-play"/></svg></a>
+        </div>
+        <div class="skill-stack">
+          <article class="skill-card reveal"><span>01</span><svg aria-hidden="true"><use href="#i-layers"/></svg><div><h3>Моделювання</h3><p>Сцена, геометрія, модифікатори й точна робота з простором.</p></div></article>
+          <article class="skill-card reveal"><span>02</span><svg aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Матеріали та світло</h3><p>Фактури, відбиття, природне й штучне освітлення.</p></div></article>
+          <article class="skill-card reveal"><span>03</span><svg aria-hidden="true"><use href="#i-monitor"/></svg><div><h3>Рендер і постобробка</h3><p>Камери, Corona Renderer та фінальний результат у Photoshop.</p></div></article>
+          <article class="skill-card skill-card--gold reveal"><span>04</span><svg aria-hidden="true"><use href="#i-briefcase"/></svg><div><h3>Портфоліо та клієнти</h3><p>Презентація робіт, Instagram, LinkedIn і західний ринок.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab section" aria-labelledby="labTitle">
+      <div class="container">
+        <div class="section-intro section-intro--row reveal"><div><p class="kicker"><span></span> Render lab</p><h2 id="labTitle">Від сцени до<br><em>фінального кадру</em></h2></div><p>Перетягніть повзунок, щоб побачити, як світло, матеріали та постобробка змінюють сприйняття сцени.</p></div>
+        <div class="compare reveal" id="renderCompare" style="--split: 54%">
+          <img class="compare__base" src="https://static.tildacdn.one/tild6139-6264-4733-b164-386362663636/imgonline-com-ua-Aut.jpg" alt="3D-сцена до фінальної обробки" width="1600" height="944" loading="lazy">
+          <div class="compare__after"><img src="https://static.tildacdn.one/tild6139-6264-4733-b164-386362663636/imgonline-com-ua-Aut.jpg" alt="Фінальний фотореалістичний рендер" width="1600" height="944" loading="lazy"></div>
+          <span class="compare__label compare__label--before">Базовий рендер</span><span class="compare__label compare__label--after">Після обробки</span>
+          <input type="range" min="8" max="92" value="54" aria-label="Порівняти рендер до та після обробки">
+          <div class="compare__handle" aria-hidden="true"><svg><use href="#i-chevron"/></svg><svg><use href="#i-chevron"/></svg></div>
+        </div>
+        <div class="work-grid">
+          <a class="work-card work-card--wide reveal" href="https://www.youtube.com/watch?v=O73-_cZ-Ao8" target="_blank" rel="noreferrer" data-video="O73-_cZ-Ao8" data-video-title="Світлова анімація">
+            <img src="https://i.ytimg.com/vi/O73-_cZ-Ao8/maxresdefault.jpg" alt="Приклад світлової анімації інтер’єру" width="1280" height="720" loading="lazy"><span class="work-card__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="work-card__meta"><small>Premium module</small><strong>Світлова анімація</strong></span>
+          </a>
+          <a class="work-card reveal" href="https://www.youtube.com/watch?v=5lwp_twLoqE" target="_blank" rel="noreferrer" data-video="5lwp_twLoqE" data-video-title="Дитяча кімната">
+            <img src="https://static.tildacdn.one/tild6331-3566-4930-a136-363134633031/3f49d261-dc78-4531-b.jpg" alt="Панорама дитячої кімнати" width="1680" height="934" loading="lazy"><span class="work-card__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="work-card__meta"><small>360° panorama</small><strong>Дитяча кімната</strong></span>
+          </a>
+          <a class="work-card reveal" href="https://www.youtube.com/watch?v=223IFy-umyY" target="_blank" rel="noreferrer" data-video="223IFy-umyY" data-video-title="Проєкт Visual360 у Нью-Йорку">
+            <img src="https://i.ytimg.com/vi/223IFy-umyY/maxresdefault.jpg" alt="Проєкт Visual360 у Нью-Йорку" width="1280" height="720" loading="lazy"><span class="work-card__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="work-card__meta"><small>Studio case</small><strong>Проєкт у Нью-Йорку</strong></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="learning section" aria-labelledby="learningTitle">
+      <div class="container">
+        <div class="section-intro reveal"><p class="kicker kicker--dark"><span></span> Як проходить навчання</p><h2 id="learningTitle">Зрозумілий ритм.<br><em>Видимий прогрес.</em></h2></div>
+        <ol class="timeline">
+          <li class="reveal"><span>01</span><div><strong>Дивитесь короткий урок</strong><p>Відео по 5–10 хвилин без перевантаження теорією.</p></div></li>
+          <li class="reveal"><span>02</span><div><strong>Повторюєте у 3ds Max</strong><p>Кожен інструмент закріплюється практичним завданням.</p></div></li>
+          <li class="reveal"><span>03</span><div><strong>Отримуєте фідбек</strong><p>Куратори перевіряють домашні завдання та пояснюють помилки.</p></div></li>
+          <li class="reveal"><span>04</span><div><strong>Збираєте портфоліо</strong><p>Фінальна робота демонструє повний процес створення сцени.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="program section" id="program" aria-labelledby="programTitle">
+      <div class="container program-layout">
+        <div class="program-copy reveal"><p class="kicker"><span></span> 17 модулів</p><h2 id="programTitle">Програма без<br><em>сліпих зон</em></h2><p>Від інтерфейсу та геометрії до західного ринку, анімації й панорам 360°.</p><button class="button button--outline" type="button" data-open-lead data-interest="Програма курсу">Отримати повну програму <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <div class="program-accordion">
+          <details class="module reveal" open><summary><span>01–03</span><div><strong>Старт і база 3ds Max</strong><small>Інтерфейс, об’єкти, Editable Poly, модифікатори</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Встановлення та налаштування програм</li><li>Геометрія, осі, прив’язки, гарячі клавіші</li><li>Corona Renderer, модифікатори й практика</li></ul></details>
+          <details class="module reveal"><summary><span>04–08</span><div><strong>Інтер’єр і матеріали</strong><small>Стіни, світло, матеріали, наповнення, текстури</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Побудова приміщення за технічним завданням</li><li>Природне та штучне освітлення</li><li>Матеріали, UVW Map, декор і оптимізація</li></ul></details>
+          <details class="module reveal"><summary><span>09–12</span><div><strong>Рендер і комерційна практика</strong><small>Камери, Photoshop, реальні завдання, шаблони</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Композиція, Batch Render і фінальне світло</li><li>Постобробка у Photoshop</li><li>Практика на завданнях дизайнерів</li></ul></details>
+          <details class="module reveal"><summary><span>13–14</span><div><strong>Портфоліо та пошук клієнтів</strong><small>Instagram, LinkedIn, США та Європа</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Оформлення профілю та презентації</li><li>Пошук замовників і комунікація</li><li>Sales Navigator та LinkedHelper</li></ul></details>
+          <details class="module reveal"><summary><span>15–17</span><div><strong>Advanced і фінальний іспит</strong><small>Анімація, панорама 360°, портфоліо</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Fusion Studio та Premiere Pro</li><li>Панорами 360°</li><li>Фінальна сцена та захист портфоліо</li></ul></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="team section" aria-labelledby="teamTitle">
+      <div class="container team-layout">
+        <div class="team-photo reveal"><div class="team-photo__halo"></div><img src="https://static.tildacdn.one/tild3935-3461-4130-b938-306663393935/_2_1_1.png" alt="Співзасновники Visual360: Віктор Рогов, Артем Козлов та Олексій Коріновський" width="946" height="628" loading="lazy"><span>Visual360 team</span></div>
+        <div class="team-copy reveal"><p class="kicker"><span></span> Команда</p><h2 id="teamTitle">Практики, які працюють <em>у професії</em></h2><p>Команду створили фахівці студії Visual360. Навчальна система спирається на процеси, які використовують у роботі з реальними проєктами.</p><div class="founders"><div><strong>Віктор Рогов</strong><span>технічний напрям</span></div><div><strong>Артем Козлов</strong><span>робота з клієнтами</span></div><div><strong>Олексій Коріновський</strong><span>співзасновник</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="formats section" id="formats" aria-labelledby="formatsTitle">
+      <div class="container">
+        <div class="section-intro section-intro--row reveal"><div><p class="kicker kicker--dark"><span></span> Формати участі</p><h2 id="formatsTitle">Оберіть свій<br><em>рівень підтримки</em></h2></div><p>Ціна та актуальна дата старту залежать від потоку. Залиште заявку, щоб менеджер надіслав умови без прихованих пунктів.</p></div>
+        <div class="format-grid">
+          <article class="format-card reveal">
+            <div class="format-card__top"><span>01</span><small>Самостійний темп</small></div>
+            <h3>База</h3>
+            <p>Технічний фундамент професії для самостійного проходження.</p>
+            <div class="format-card__section-title"><span>Програма</span><small>9 із 12 модулів</small></div>
+            <ol class="format-card__modules">
+              <li><b>модуль 1</b><span>Переднавчання</span></li>
+              <li><b>модуль 2</b><span>Знайомство</span></li>
+              <li><b>модуль 3</b><span>Створення стін</span></li>
+              <li><b>модуль 4</b><span>Освітлення</span></li>
+              <li><b>модуль 5</b><span>Матеріали</span></li>
+              <li><b>модуль 6</b><span>Наповнення інтер’єру</span></li>
+              <li><b>модуль 7</b><span>Текстурування</span></li>
+              <li><b>модуль 8</b><span>Підготовка до рендерингу</span></li>
+              <li><b>модуль 9</b><span>Постобробка рендерингу</span></li>
+              <li class="is-unavailable"><b>модуль 10</b><span>Шаблони налаштованих інтер’єрів</span></li>
+              <li class="is-unavailable"><b>модуль 11</b><span>Практика на реальних завданнях від дизайнерів</span></li>
+              <li class="is-unavailable"><b>модуль 12</b><span>Instagram для отримання клієнтів</span></li>
+            </ol>
+            <div class="format-card__section-title"><span>Можливості</span></div>
+            <ul class="format-card__features">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>5 програм для роботи візуалізатором</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Встановлення та налаштування програм з кураторами</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Доступ до чату потоку у Telegram</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Штат професійних кураторів</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Перевірка домашніх завдань кураторами</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Іспит після кожного модуля</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>База 3D-моделей заявленою вартістю $25 000</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>База готових матеріалів і текстур</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Пошук клієнтів у США та Європі</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Світлова анімація та панорама 360°</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Оформлення Instagram і пошук замовлень</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Приймання оплат із США, Європи та Канади</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Контроль оплат і фінансовий облік</span></li>
+            </ul>
+            <button class="button button--dark" type="button" data-open-lead data-interest="Тариф База">Дізнатися умови <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+
+          <article class="format-card reveal" data-delay="90">
+            <div class="format-card__top"><span>02</span><small>З фідбеком кураторів</small></div>
+            <h3>Стандарт</h3>
+            <p>Повний шлях від нуля до комерційного портфоліо з перевірками.</p>
+            <div class="format-card__section-title"><span>Програма</span><small>12 із 12 модулів</small></div>
+            <ol class="format-card__modules">
+              <li><b>модуль 1</b><span>Переднавчання</span></li>
+              <li><b>модуль 2</b><span>Знайомство</span></li>
+              <li><b>модуль 3</b><span>Створення стін</span></li>
+              <li><b>модуль 4</b><span>Освітлення</span></li>
+              <li><b>модуль 5</b><span>Матеріали</span></li>
+              <li><b>модуль 6</b><span>Наповнення інтер’єру</span></li>
+              <li><b>модуль 7</b><span>Текстурування</span></li>
+              <li><b>модуль 8</b><span>Підготовка до рендерингу</span></li>
+              <li><b>модуль 9</b><span>Постобробка рендерингу</span></li>
+              <li><b>модуль 10</b><span>Шаблони налаштованих інтер’єрів</span></li>
+              <li><b>модуль 11</b><span>Практика на реальних завданнях від дизайнерів</span></li>
+              <li><b>модуль 12</b><span>Instagram для отримання клієнтів</span></li>
+            </ol>
+            <div class="format-card__section-title"><span>Можливості</span></div>
+            <ul class="format-card__features">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>5 програм для роботи візуалізатором</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Встановлення та налаштування програм з кураторами</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Доступ до чату потоку у Telegram</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Штат професійних кураторів</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Перевірка домашніх завдань кураторами</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Іспит після кожного модуля</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>База 3D-моделей заявленою вартістю $25 000</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>База готових матеріалів і текстур</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Пошук клієнтів у США та Європі</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Світлова анімація та панорама 360°</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Оформлення Instagram і пошук замовлень</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Приймання оплат із США, Європи та Канади</span></li>
+              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Контроль оплат і фінансовий облік</span></li>
+            </ul>
+            <button class="button button--dark" type="button" data-open-lead data-interest="Тариф Стандарт">Дізнатися умови <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+
+          <article class="format-card format-card--premium reveal" data-delay="180">
+            <div class="premium-label">Найповніший формат</div>
+            <div class="format-card__top"><span>03</span><small>Кар’єрний трек</small></div>
+            <h3>Преміум</h3>
+            <p>Advanced-інструменти, міжнародний ринок і супровід до результату.</p>
+            <div class="format-card__section-title"><span>Програма</span><small>12 із 12 модулів</small></div>
+            <ol class="format-card__modules">
+              <li><b>модуль 1</b><span>Переднавчання</span></li>
+              <li><b>модуль 2</b><span>Знайомство</span></li>
+              <li><b>модуль 3</b><span>Створення стін</span></li>
+              <li><b>модуль 4</b><span>Освітлення</span></li>
+              <li><b>модуль 5</b><span>Матеріали</span></li>
+              <li><b>модуль 6</b><span>Наповнення інтер’єру</span></li>
+              <li><b>модуль 7</b><span>Текстурування</span></li>
+              <li><b>модуль 8</b><span>Підготовка до рендерингу</span></li>
+              <li><b>модуль 9</b><span>Постобробка рендерингу</span></li>
+              <li><b>модуль 10</b><span>Шаблони налаштованих інтер’єрів</span></li>
+              <li><b>модуль 11</b><span>Практика на реальних завданнях від дизайнерів</span></li>
+              <li><b>модуль 12</b><span>Instagram для отримання клієнтів</span></li>
+            </ol>
+            <div class="format-card__section-title"><span>Можливості</span></div>
+            <ul class="format-card__features">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>5 програм для роботи візуалізатором</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Встановлення та налаштування програм з кураторами</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Доступ до чату потоку у Telegram</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Штат професійних кураторів</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Перевірка домашніх завдань кураторами</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Іспит після кожного модуля</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>База 3D-моделей заявленою вартістю $25 000</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>База готових матеріалів і текстур</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Пошук клієнтів у США та Європі</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Урок «Як створювати світлову анімацію»</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Урок «Як створювати панораму 360°»</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Оформлення Instagram і пошук замовлень</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Приймання оплат із США, Європи та Канади</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Контроль оплат і фінансовий облік</span></li>
+              <li class="is-bonus"><svg aria-hidden="true"><use href="#i-spark"/></svg><span>Онлайн-марафон «Результат» із супроводом</span></li>
+            </ul>
+            <button class="button button--gold" type="button" data-open-lead data-interest="Тариф Преміум">Обрати Преміум <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stories section" id="stories" aria-labelledby="storiesTitle">
+      <div class="container">
+        <div class="section-intro reveal"><p class="kicker"><span></span> Історії студентів</p><h2 id="storiesTitle">Результат має<br><em>людське обличчя</em></h2></div>
+        <div class="stories-grid">
+          <a class="story story--large reveal" href="https://www.youtube.com/watch?v=8a_gOtCxS10" target="_blank" rel="noreferrer" data-video="8a_gOtCxS10" data-video-title="Історія Андрія"><img src="https://static.tildacdn.one/tild3730-6432-4465-b539-373632343935/Frame_7_1.png" alt="Відеоінтерв’ю з випускником Андрієм" width="770" height="638" loading="lazy"><span class="story__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="story__copy"><small>Андрій, випускник</small><strong>Почав з нуля та працює віддалено з-за кордону</strong></span></a>
+          <a class="story reveal" href="https://www.youtube.com/watch?v=rBkQnDs1hP4" target="_blank" rel="noreferrer" data-video="rBkQnDs1hP4" data-video-title="Історія Тетяни"><img src="https://static.tildacdn.one/tild3933-3664-4736-b732-666163616462/Frame_4.jpg" alt="Відеоінтерв’ю з випускницею Тетяною" width="385" height="318" loading="lazy"><span class="story__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="story__copy"><small>Тетяна, випускниця</small><strong>Поєднала навчання з декретом</strong></span></a>
+          <a class="reviews-card reveal" href="https://www.instagram.com/visual360_official/" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg><div><small>Більше відгуків</small><strong>@visual360_official</strong></div><svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section" id="faq" aria-labelledby="faqTitle">
+      <div class="container faq-layout">
+        <div class="faq-copy reveal"><p class="kicker"><span></span> FAQ</p><h2 id="faqTitle">Перед стартом<br><em>важливо знати</em></h2><p>Не знайшли відповіді? Менеджер допоможе перевірити комп’ютер і підібрати формат.</p><button class="text-button" type="button" data-open-lead data-interest="Запитання про курс">Поставити запитання <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <div class="faq-list">
+          <details class="faq-item reveal"><summary>Чи підійде курс, якщо я ніколи не працював у 3D?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Так. Програма починається зі встановлення програм, інтерфейсу, навігації та базових об’єктів. Далі складність зростає поступово.</p></details>
+          <details class="faq-item reveal"><summary>Який комп’ютер потрібен для старту?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Мінімальні вимоги, заявлені школою: Windows 10 64-bit, процесор від 2 ядер і 2 ГГц, 4 ГБ ОЗУ, відеокарта від 512 МБ та диск від 128 ГБ. Для комфортної роботи краще уточнити конфігурацію перед оплатою.</p></details>
+          <details class="faq-item reveal"><summary>Скільки часу доступні матеріали?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Доступ до навчальної платформи надається на один рік. Уроки тривають у середньому 5–10 хвилин.</p></details>
+          <details class="faq-item reveal"><summary>Коли працюють куратори?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Підтримка працює з понеділка по п’ятницю з 10:00 до 22:00, у суботу та неділю до 18:00.</p></details>
+          <details class="faq-item reveal"><summary>Чи гарантує курс працевлаштування або дохід?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Результат залежить від практики, якості портфоліо, ринку й активності студента. Курс дає професійні та кар’єрні інструменти, але не може гарантувати конкретний дохід.</p></details>
+          <details class="faq-item reveal"><summary>Скільки коштує навчання?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Вартість залежить від формату й актуального потоку. Залиште заявку, щоб отримати ціну, дату старту та варіанти оплати до прийняття рішення.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="finalTitle">
+      <div class="final-cta__grid" aria-hidden="true"></div>
+      <div class="container final-layout">
+        <div class="final-copy reveal"><p class="kicker"><span></span> Наступний крок</p><h2 id="finalTitle">Перевірте, чи підходить вам <em>3D-візуалізація</em></h2><p>Залиште контакти. Менеджер надішле програму, актуальну вартість і допоможе перевірити технічні вимоги.</p><ul><li><svg aria-hidden="true"><use href="#i-check"/></svg> Без оплати на цьому кроці</li><li><svg aria-hidden="true"><use href="#i-check"/></svg> Відповідь на запитання до рішення</li></ul></div>
+        <form class="lead-form reveal" id="mainLeadForm" novalidate>
+          <input type="hidden" name="interest" value="Загальна консультація">
+          <label><span>Ваше ім’я</span><input type="text" name="name" autocomplete="name" required placeholder="Як до вас звертатися?"><small class="field-error" role="alert"></small></label>
+          <label><span>Номер телефону</span><input type="tel" name="phone" autocomplete="tel" required placeholder="+380 XX XXX XX XX"><small class="field-error" role="alert"></small></label>
+          <button class="button button--gold" type="submit">Отримати програму й умови <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p>Натискаючи кнопку, ви погоджуєтесь на обробку даних і можете ознайомитися з <a href="https://visual360-studio.com/dogovor" target="_blank" rel="noreferrer">договором оферти</a>.</p>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="logo" href="#top"><img src="https://static.tildacdn.one/tild3865-3437-4235-a165-666165653132/Visual_360.png" alt="Visual360" width="104" height="104" loading="lazy"></a><p>Освіта у сфері архітектурної 3D-візуалізації.</p></div>
+      <nav aria-label="Навігація у футері"><h3>Навігація</h3><a href="#profession">Професія</a><a href="#program">Програма</a><a href="#formats">Формати</a><a href="#faq">FAQ</a></nav>
+      <div class="footer-contact"><h3>Контакти</h3><a href="tel:+380632007594"><svg aria-hidden="true"><use href="#i-phone"/></svg> +380 63 200 75 94</a><span><svg aria-hidden="true"><use href="#i-location"/></svg> Київ, вул. Ярославська, 58</span><a href="https://www.instagram.com/visual360_official/" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg> Instagram</a></div>
+      <div class="footer-cta"><h3>Готові почати?</h3><button class="button button--gold" type="button" data-open-lead data-interest="Футер">Обрати навчання <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <div class="footer-bottom"><div class="container"><span>Дизайн-концепт для презентації, 2026</span><a href="https://visual360-studio.com/dogovor" target="_blank" rel="noreferrer">Договір оферти <svg aria-hidden="true"><use href="#i-external"/></svg></a></div></div>
+  </footer>
+
+  <dialog class="lead-modal" id="leadModal">
+    <button class="modal-close" type="button" data-close-dialog aria-label="Закрити форму"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="lead-modal__copy"><p class="kicker kicker--dark"><span></span> Консультація</p><h2>Знайдемо ваш формат навчання</h2><p>Менеджер надішле програму, актуальну вартість і відповість на запитання.</p></div>
+    <form class="lead-form lead-form--modal" id="modalLeadForm" novalidate>
+      <input type="hidden" name="interest" value="Консультація">
+      <label><span>Ваше ім’я</span><input type="text" name="name" autocomplete="name" required placeholder="Як до вас звертатися?"><small class="field-error" role="alert"></small></label>
+      <label><span>Номер телефону</span><input type="tel" name="phone" autocomplete="tel" required placeholder="+380 XX XXX XX XX"><small class="field-error" role="alert"></small></label>
+      <button class="button button--dark" type="submit">Зв’язатися з менеджером <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p>Надсилаючи форму, ви погоджуєтесь на обробку персональних даних.</p>
+      <div class="form-status" role="status" aria-live="polite"></div>
+    </form>
+  </dialog>
+
+  <dialog class="video-modal" id="videoModal">
+    <div class="video-modal__top"><strong id="videoTitle">Відео Visual360</strong><div><a id="videoSourceLink" href="https://www.youtube.com/@visual360_studio" target="_blank" rel="noreferrer">Відкрити на YouTube <svg aria-hidden="true"><use href="#i-external"/></svg></a><button type="button" data-close-dialog aria-label="Закрити відео"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div></div>
+    <div class="video-frame" id="videoFrame"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
+  <script src="script.js"></script>
+</body>
+</html>
