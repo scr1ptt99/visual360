@@ -1,407 +1,528 @@
 <!doctype html>
-<html lang="uk">
+<html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071b1e">
-  <meta name="description" content="Visual360 — онлайн-навчання 3D-візуалізації у 3ds Max та Corona Renderer">
-  <title>Visual360 — професія 3D-візуалізатора</title>
-  <link rel="preconnect" href="https://static.tildacdn.one">
-  <link rel="preconnect" href="https://i.ytimg.com">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онлайн-школа иностранных языков BeBest — английский, немецкий, испанский онлайн в Казахстане</title>
+<meta name="description" content="Онлайн-школа BeBest: английский, немецкий, испанский, итальянский, французский, португальский и польский языки. Первый урок бесплатно. 5000+ выпускников.">
+<meta name="theme-color" content="#0d0b1f">
+<meta property="og:title" content="Онлайн-школа иностранных языков BeBest — английский, немецкий, испанский онлайн в Казахстане">
+<meta property="og:description" content="Онлайн-школа BeBest: английский, немецкий, испанский, итальянский, французский, португальский и польский языки. Первый урок бесплатно. 5000+ выпускников.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/og.svg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">Перейти до вмісту</a>
-  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
-  <div class="page-intro" id="pageIntro" aria-hidden="true" hidden>
-    <div class="page-intro__mark"><span>360°</span><strong>Visual</strong></div>
-    <div class="page-intro__line"><i></i></div>
-    <small>render your future</small>
+<body class="page-home">
+<a class="visually-hidden" href="#main">Перейти к содержимому</a>
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__word"><span style="animation-delay:.05s">B</span><span style="animation-delay:.1s">e</span><span style="animation-delay:.15s">B</span><span style="animation-delay:.2s">e</span><span style="animation-delay:.25s">s</span><span style="animation-delay:.3s">t</span></div>
+    <div class="preloader__hello"><ul><li>Hello</li><li>Hallo</li><li>Hola</li><li>Ciao</li><li>Bonjour</li><li>Привет 👋</li></ul></div>
+    <div class="preloader__bar"><i></i></div>
   </div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-
-  <svg class="svg-sprite" aria-hidden="true">
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 6l6 6-6 6"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6Z"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9.5 5 5 5-5"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-support" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M6 17H5a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h1ZM18 17h1a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2h-1ZM18 17c0 2-2 3-5 3"/></symbol>
-    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
-    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.7 6 4 9.3 10 10-6 .7-9.3 4-10 10-.7-6-4-9.3-10-10 6-.7 9.3-4 10-10Z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 5-2 1.5a15 15 0 0 0 5.5 5.5l1.5-2 5 1.5v3c0 2-1.5 3.5-3.5 3.5C10 21 3 14 3 6.5 3 4.5 4.5 3 6.5 3Z"/></symbol>
-    <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v7H4V6h7"/></symbol>
-  </svg>
-
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Visual360, на головну">
-        <img src="https://static.tildacdn.one/tild3865-3437-4235-a165-666165653132/Visual_360.png" alt="Visual360" width="104" height="104">
-      </a>
-      <nav class="desktop-nav" aria-label="Головна навігація">
-        <a href="#profession">Професія</a>
-        <a href="#program">Програма</a>
-        <a href="#formats">Формати</a>
-        <a href="#stories">Історії</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <button class="header-cta" type="button" data-open-lead data-interest="Консультація">Обрати навчання <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <button class="menu-button" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileMenu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <div class="preloader__count">000</div>
+</div>
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html" aria-label="BeBest School — на главную"><svg class="logo__mark" viewBox="0 0 42 42" aria-hidden="true"><g class="spin"><circle cx="21" cy="21" r="19.5" fill="none" stroke="#d7ff3d" stroke-width="1.5" stroke-dasharray="2 4.2"/></g><circle cx="21" cy="21" r="14" fill="#d7ff3d"/><path d="M16 13.5h6.2c3 0 4.7 1.4 4.7 3.6 0 1.5-.8 2.6-2.2 3.1 1.8.4 2.9 1.7 2.9 3.5 0 2.6-2 4.3-5.2 4.3H16zm3.4 5.8h2.4c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-2.4zm0 6.1h2.8c1.4 0 2.2-.6 2.2-1.7s-.8-1.8-2.2-1.8h-2.8z" fill="#0d0b1f"/></svg><span>Be<b>Best</b></span></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <div class="nav__item"><a class="nav__link" href="courses.html">Языки онлайн <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="mega"><div class="mega__inner"><div class="mega__langs"><button class="mega__lang is-active" type="button" data-tab="english"><img src="assets/img/flags/gb.svg" alt="">Английский</button><button class="mega__lang" type="button" data-tab="german"><img src="assets/img/flags/de.svg" alt="">Немецкий</button><button class="mega__lang" type="button" data-tab="spanish"><img src="assets/img/flags/es.svg" alt="">Испанский</button><button class="mega__lang" type="button" data-tab="italian"><img src="assets/img/flags/it.svg" alt="">Итальянский</button><button class="mega__lang" type="button" data-tab="french"><img src="assets/img/flags/fr.svg" alt="">Французский</button><button class="mega__lang" type="button" data-tab="portuguese"><img src="assets/img/flags/pt.svg" alt="">Португальский</button><button class="mega__lang" type="button" data-tab="polish"><img src="assets/img/flags/pl.svg" alt="">Польский</button><button class="mega__lang" type="button" data-tab="math"><img src="assets/img/flags/math.svg" alt="">Математика</button></div><div class="mega__panels"><div class="mega__panel is-active" data-panel="english"><a href="courses/anglijskij-dlya-nachinayushchih.html">Английский для начинающих</a><a href="courses/kursy-anglijskogo-dlya-vzroslyh.html">Английский для взрослых</a><a href="courses/razgovornyj-anglijskij.html">Разговорный английский</a><a href="courses/intensivnyj-kurs-anglijskogo.html">Интенсивный английский</a><a href="courses/kursy-anglijskogo-s-nositelem-yazyka.html">Английский с носителем</a><a href="courses/angliyskiy-dlya-detey.html">Английский для детей</a><a href="courses/ent-english-for-children.html">Подготовка к ЕНТ по английскому</a><a href="courses/ielts-podgotovka.html">Подготовка к IELTS</a><a href="courses/toefl-podgotovka.html">Подготовка к TOEFL</a><a href="courses/cambridge-exams-course.html">Cambridge exams (KET, PET, FCE, CAE)</a><a href="courses/cambridge-exams-for-children.html">Cambridge exams для детей</a><a href="courses/biznes-anglikij.html">Бизнес-английский</a><a href="courses/korporativnyj-anglijskij.html">Корпоративный английский</a><a href="courses/anglijskij-dlya-it.html">Английский для IT</a><a href="courses/english-job-interview.html">Подготовка к собеседованию</a><a href="courses/grammar-english.html">Грамматический курс</a><a href="courses/kurs-anglijskogo-dlya-podvinutogo-urovnya.html">Курс для продвинутых (B2+)</a><a href="courses/meditsinskiy-angliyskiy.html">Английский для медиков</a><a href="courses/anglikij-dlya-puteshestvij.html">Английский для путешествий</a><a href="courses/anglijskij-dlya-pereezda.html">Английский для переезда</a><a href="courses/anglikij-dlya-moryakov.html">Английский для моряков</a><a href="courses/speaking-club.html">Speaking club</a><a href="test.html?lang=en">Тест на знание английского</a><a class="mega__all" href="languages/english.html">Всё о курсе: английский →</a></div><div class="mega__panel" data-panel="german"><a href="courses/german-real-talk.html">Разговорный немецкий</a><a href="courses/german-beginners-course.html">Немецкий с нуля</a><a href="courses/german-real-talk-for-children.html">Немецкий для детей</a><a href="courses/german-beginners-course-children.html">Немецкий с нуля для детей</a><a href="courses/ent-german-for-children.html">Подготовка к ЕНТ по немецкому</a><a href="courses/goethe-course.html">Подготовка к Goethe-Zertifikat</a><a href="courses/daf-course.html">Подготовка к TestDaF</a><a href="courses/business-german-course.html">Бизнес-немецкий</a><a href="courses/german-course-for-medical.html">Немецкий для медиков</a><a href="courses/kurs-korporativnogo-nemetskogo-yazyka.html">Корпоративный немецкий</a><a href="courses/grupovue-kursu-nemezkogo-yazika.html">Групповые курсы немецкого</a><a href="courses/german-speaking-club.html">Разговорный клуб: немецкий</a><a href="test.html?lang=de">Тест на знание немецкого</a><a class="mega__all" href="languages/german.html">Всё о курсе: немецкий →</a></div><div class="mega__panel" data-panel="spanish"><a href="courses/spanish-course.html">Разговорный испанский</a><a href="courses/spanish-beginner.html">Испанский для начинающих</a><a href="courses/spanish-for-children.html">Испанский для детей</a><a href="courses/kurs-podgotovki-k-ehkzamenu-dele.html">Подготовка к экзамену DELE</a><a href="courses/kurs-korporativnogo-ispanskogo-yazyka.html">Корпоративный испанский</a><a href="courses/grupovue-kursu-ispanskogo-yazika.html">Групповые курсы испанского</a><a href="courses/speaking-club-spanish.html">Разговорный клуб: испанский</a><a href="test.html?lang=es">Тест на знание испанского</a><a class="mega__all" href="languages/spanish.html">Всё о курсе: испанский →</a></div><div class="mega__panel" data-panel="italian"><a href="courses/italiano-course.html">Разговорный итальянский</a><a href="courses/italiano-beginner.html">Итальянский для начинающих</a><a href="courses/italiano-for-children.html">Итальянский для детей</a><a href="courses/kurs-korporativnogo-italianskogo-yazyka.html">Корпоративный итальянский</a><a href="courses/grupovue-kursu-italyanskogo-yazika.html">Групповые курсы итальянского</a><a href="courses/speaking-club-italian.html">Разговорный клуб: итальянский</a><a href="test.html?lang=it">Тест на знание итальянского</a><a class="mega__all" href="languages/italian.html">Всё о курсе: итальянский →</a></div><div class="mega__panel" data-panel="french"><a href="courses/french-language-course.html">Французский для взрослых</a><a href="courses/french-beginner.html">Французский с нуля</a><a href="courses/french-for-children.html">Французский для детей</a><a href="courses/kurs-podgotovki-k-ehkzamenu-dalf-i-delf.html">Подготовка к DELF / DALF</a><a href="courses/kurs-korporativnogo-frantsuzkogo-yazyka.html">Корпоративный французский</a><a href="courses/grupovue-kursu-franzyskogo-yazika.html">Групповые курсы французского</a><a href="courses/speaking-club-french.html">Разговорный клуб: французский</a><a href="test.html?lang=fr">Тест на знание французского</a><a class="mega__all" href="languages/french.html">Всё о курсе: французский →</a></div><div class="mega__panel" data-panel="portuguese"><a href="courses/kurs-portugalskogo-yazyka.html">Курс португальского языка</a><a href="courses/grupovue-kursu-portugalskogo-yazika.html">Групповые курсы португальского</a><a href="courses/speaking-club-portuguese.html">Разговорный клуб: португальский</a><a class="mega__all" href="languages/portuguese.html">Всё о курсе: португальский →</a></div><div class="mega__panel" data-panel="polish"><a href="courses/kurs-polskogo-yazyka.html">Курс польского языка</a><a href="courses/speaking-club-polish.html">Разговорный клуб: польский</a><a class="mega__all" href="languages/polish.html">Всё о курсе: польский →</a></div><div class="mega__panel" data-panel="math"><a href="courses/kursy-matematiki.html">Математика онлайн</a><a class="mega__all" href="courses/kursy-matematiki.html">Всё о курсе: математика →</a></div></div></div></div></div>
+      <div class="nav__item"><a class="nav__link" href="about.html">Про школу <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="dropdown"><a href="about.html"><b>О школе BeBest</b><span>История, цифры и подход</span></a><a href="teachers.html"><b>Преподаватели</b><span>Профессионалы с многолетним опытом</span></a><a href="courses.html"><b>Каталог курсов</b><span>Все 50+ программ в одном месте</span></a><a href="exercises.html"><b>Упражнения</b><span>Тренажёр фраз на 5 языках</span></a><a href="blog.html"><b>Блог</b><span>Материалы для самостоятельного изучения</span></a><a href="vacancies.html"><b>Вакансии</b><span>Присоединяйтесь к команде BeBest</span></a><a href="contact.html"><b>Контакты</b><span>Как с нами связаться</span></a></div></div>
+      <div class="nav__item"><a class="nav__link" href="price.html" data-scramble>Цены</a></div>
+      <div class="nav__item"><a class="nav__link" href="test.html" data-scramble>Тест уровня</a></div>
+      <div class="nav__item"><a class="nav__link" href="faq.html" data-scramble>FAQ</a></div>
+    </nav>
+    <div class="header__cta">
+      <a class="header__phone" href="tel:+77479150579">+7 747 915 05 79<small>только звонки</small></a>
+      <button class="btn btn--sm" type="button" data-modal-open><span class="btn__text"><span>Пробный урок</span><span>Пробный урок</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
     </div>
-  </header>
+  </div>
+</header>
+<div class="mobile-menu" aria-label="Мобильное меню">
+  <ul class="mobile-menu__list">
+    <li><button type="button" data-sub-toggle>Языки онлайн <span>+</span></button><div class="mobile-menu__sub"><h5>Английский</h5><a href="courses/anglijskij-dlya-nachinayushchih.html">Английский для начинающих</a><a href="courses/kursy-anglijskogo-dlya-vzroslyh.html">Английский для взрослых</a><a href="courses/razgovornyj-anglijskij.html">Разговорный английский</a><a href="courses/intensivnyj-kurs-anglijskogo.html">Интенсивный английский</a><a href="courses/kursy-anglijskogo-s-nositelem-yazyka.html">Английский с носителем</a><a href="courses/angliyskiy-dlya-detey.html">Английский для детей</a><a href="courses/ent-english-for-children.html">Подготовка к ЕНТ по английскому</a><a href="courses/ielts-podgotovka.html">Подготовка к IELTS</a><a href="courses/toefl-podgotovka.html">Подготовка к TOEFL</a><a href="courses/cambridge-exams-course.html">Cambridge exams (KET, PET, FCE, CAE)</a><a href="courses/cambridge-exams-for-children.html">Cambridge exams для детей</a><a href="courses/biznes-anglikij.html">Бизнес-английский</a><a href="courses/korporativnyj-anglijskij.html">Корпоративный английский</a><a href="courses/anglijskij-dlya-it.html">Английский для IT</a><a href="courses/english-job-interview.html">Подготовка к собеседованию</a><a href="courses/grammar-english.html">Грамматический курс</a><a href="courses/kurs-anglijskogo-dlya-podvinutogo-urovnya.html">Курс для продвинутых (B2+)</a><a href="courses/meditsinskiy-angliyskiy.html">Английский для медиков</a><a href="courses/anglikij-dlya-puteshestvij.html">Английский для путешествий</a><a href="courses/anglijskij-dlya-pereezda.html">Английский для переезда</a><a href="courses/anglikij-dlya-moryakov.html">Английский для моряков</a><a href="courses/speaking-club.html">Speaking club</a><h5>Немецкий</h5><a href="courses/german-real-talk.html">Разговорный немецкий</a><a href="courses/german-beginners-course.html">Немецкий с нуля</a><a href="courses/german-real-talk-for-children.html">Немецкий для детей</a><a href="courses/german-beginners-course-children.html">Немецкий с нуля для детей</a><a href="courses/ent-german-for-children.html">Подготовка к ЕНТ по немецкому</a><a href="courses/goethe-course.html">Подготовка к Goethe-Zertifikat</a><a href="courses/daf-course.html">Подготовка к TestDaF</a><a href="courses/business-german-course.html">Бизнес-немецкий</a><a href="courses/german-course-for-medical.html">Немецкий для медиков</a><a href="courses/kurs-korporativnogo-nemetskogo-yazyka.html">Корпоративный немецкий</a><a href="courses/grupovue-kursu-nemezkogo-yazika.html">Групповые курсы немецкого</a><a href="courses/german-speaking-club.html">Разговорный клуб: немецкий</a><h5>Испанский</h5><a href="courses/spanish-course.html">Разговорный испанский</a><a href="courses/spanish-beginner.html">Испанский для начинающих</a><a href="courses/spanish-for-children.html">Испанский для детей</a><a href="courses/kurs-podgotovki-k-ehkzamenu-dele.html">Подготовка к экзамену DELE</a><a href="courses/kurs-korporativnogo-ispanskogo-yazyka.html">Корпоративный испанский</a><a href="courses/grupovue-kursu-ispanskogo-yazika.html">Групповые курсы испанского</a><a href="courses/speaking-club-spanish.html">Разговорный клуб: испанский</a><h5>Итальянский</h5><a href="courses/italiano-course.html">Разговорный итальянский</a><a href="courses/italiano-beginner.html">Итальянский для начинающих</a><a href="courses/italiano-for-children.html">Итальянский для детей</a><a href="courses/kurs-korporativnogo-italianskogo-yazyka.html">Корпоративный итальянский</a><a href="courses/grupovue-kursu-italyanskogo-yazika.html">Групповые курсы итальянского</a><a href="courses/speaking-club-italian.html">Разговорный клуб: итальянский</a><h5>Французский</h5><a href="courses/french-language-course.html">Французский для взрослых</a><a href="courses/french-beginner.html">Французский с нуля</a><a href="courses/french-for-children.html">Французский для детей</a><a href="courses/kurs-podgotovki-k-ehkzamenu-dalf-i-delf.html">Подготовка к DELF / DALF</a><a href="courses/kurs-korporativnogo-frantsuzkogo-yazyka.html">Корпоративный французский</a><a href="courses/grupovue-kursu-franzyskogo-yazika.html">Групповые курсы французского</a><a href="courses/speaking-club-french.html">Разговорный клуб: французский</a><h5>Португальский</h5><a href="courses/kurs-portugalskogo-yazyka.html">Курс португальского языка</a><a href="courses/grupovue-kursu-portugalskogo-yazika.html">Групповые курсы португальского</a><a href="courses/speaking-club-portuguese.html">Разговорный клуб: португальский</a><h5>Польский</h5><a href="courses/kurs-polskogo-yazyka.html">Курс польского языка</a><a href="courses/speaking-club-polish.html">Разговорный клуб: польский</a><h5>Математика</h5><a href="courses/kursy-matematiki.html">Математика онлайн</a></div></li>
+    <li><button type="button" data-sub-toggle>Про школу <span>+</span></button><div class="mobile-menu__sub"><a href="about.html">О школе BeBest</a><a href="teachers.html">Преподаватели</a><a href="courses.html">Каталог курсов</a><a href="exercises.html">Упражнения</a><a href="blog.html">Блог</a><a href="vacancies.html">Вакансии</a><a href="contact.html">Контакты</a></div></li>
+    <li><a href="price.html">Цены</a></li>
+    <li><a href="test.html">Тест уровня</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact.html">Контакты</a></li>
+  </ul>
+  <div class="mobile-menu__foot">
+    <button class="btn btn--block" type="button" data-modal-open><span class="btn__text"><span>Пробный урок бесплатно</span><span>Пробный урок бесплатно</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <a href="tel:+77479150579" style="font-family:var(--font-display);font-size:22px;font-weight:700">+7 747 915 05 79</a>
+    <a href="mailto:clients@bebestschool.com">clients@bebestschool.com</a>
+    <div class="socials">
+  <a class="social" href="https://wa.me/34611586216?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D1%80%D0%BE%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20BeBest%20%D0%B8%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D1%8B%D0%B9%20%D1%83%D1%80%D0%BE%D0%BA." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6A11.8 11.8 0 0 0 20.5 3.5zM12 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.6zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z" fill="currentColor" stroke="none"/></svg></a>
+  <a class="social" href="https://t.me/BBspecialoffer_bot" target="_blank" rel="noopener" aria-label="Telegram"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM9.6 14.4l-.4 3.9-1.4-4.6 10.4-6.6z" fill="currentColor" stroke="none"/></svg></a>
+  <a class="social" href="https://www.instagram.com/be_best_school/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+  <a class="social" href="https://www.facebook.com/school.Bebest" target="_blank" rel="noopener" aria-label="Facebook"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8a0 0 0 0 1 0 0z"/></svg></a>
+</div>
+  </div>
+</div>
+<main id="main">
 
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобільна навігація" aria-hidden="true">
-    <div class="mobile-menu__top"><span>Навігація</span><button type="button" aria-label="Закрити меню"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
-    <a href="#profession">Професія <span>01</span></a>
-    <a href="#program">Програма <span>02</span></a>
-    <a href="#formats">Формати <span>03</span></a>
-    <a href="#stories">Історії <span>04</span></a>
-    <a href="#faq">Запитання <span>05</span></a>
-    <button class="button button--gold" type="button" data-open-lead data-interest="Навчання">Залишити заявку</button>
-  </nav>
-  <div class="menu-scrim" hidden></div>
-  <nav class="section-rail" aria-label="Швидка навігація">
-    <a href="#profession" data-section-link="profession"><span>Професія</span><i></i></a>
-    <a href="#program" data-section-link="program"><span>Програма</span><i></i></a>
-    <a href="#formats" data-section-link="formats"><span>Формати</span><i></i></a>
-    <a href="#stories" data-section-link="stories"><span>Історії</span><i></i></a>
-    <a href="#faq" data-section-link="faq"><span>FAQ</span><i></i></a>
-  </nav>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="heroTitle">
-      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="container hero-layout">
-        <div class="hero-copy reveal is-visible">
-          <p class="kicker"><span></span> Онлайн-курс 3ds Max + Corona Renderer</p>
-          <h1 id="heroTitle">Створи кар’єру<br>у <em>3D-візуалізації</em></h1>
-          <p class="hero-lead">Від першого об’єкта до портфоліо та пошуку замовлень. Короткі уроки, практика й підтримка кураторів.</p>
-          <div class="hero-actions">
-            <button class="button button--gold magnetic" type="button" data-open-lead data-interest="Навчання з нуля">Підібрати формат <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <a class="video-link" href="https://www.youtube.com/watch?v=ty0Z02XF50I" target="_blank" rel="noreferrer" data-video="ty0Z02XF50I" data-video-title="Хто такий 3D-візуалізатор"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span> Дивитися про професію</a>
-          </div>
-          <ul class="hero-facts" aria-label="Ключові особливості">
-            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span><strong>5–10 хв</strong> один урок</span></li>
-            <li><svg aria-hidden="true"><use href="#i-support"/></svg><span><strong>ПН–ПТ</strong> підтримка кураторів</span></li>
-            <li><svg aria-hidden="true"><use href="#i-monitor"/></svg><span><strong>1 рік</strong> доступу до курсу</span></li>
-          </ul>
-        </div>
-
-        <div class="hero-visual reveal is-visible" data-delay="120" id="heroVisual">
-          <div class="scene-card" id="sceneCard">
-            <img class="scene-card__render" src="https://static.tildacdn.one/tild6139-6264-4733-b164-386362663636/imgonline-com-ua-Aut.jpg" alt="Фотореалістична 3D-візуалізація дитячої кімнати" width="1600" height="944">
-            <div class="scene-card__ui scene-card__ui--top"><span class="live-dot"></span> Corona render <strong>00:42</strong></div>
-            <div class="scene-card__ui scene-card__ui--bottom"><span>Interior / 08</span><strong>1920 × 1080</strong></div>
-            <div class="focus-corner focus-corner--tl"></div><div class="focus-corner focus-corner--tr"></div><div class="focus-corner focus-corner--bl"></div><div class="focus-corner focus-corner--br"></div>
-          </div>
-          <img class="hero-person" src="https://static.tildacdn.one/tild6537-3434-4363-a330-343934323839/_1.png" alt="Співзасновник Visual360 працює за ноутбуком" width="1638" height="1936">
-          <div class="floating-card floating-card--students"><strong>12 000+</strong><span>випускників*</span></div>
-          <div class="floating-card floating-card--countries"><strong>16</strong><span>країн у портфоліо студії*</span></div>
-          <span class="orbit orbit--one" aria-hidden="true"></span><span class="orbit orbit--two" aria-hidden="true"></span>
-        </div>
+<section class="hero">
+  <canvas class="hero__canvas" data-field></canvas>
+  <div class="hero__vignette"></div>
+  <div class="hero__sticker" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+<text font-family="Unbounded, sans-serif" font-size="17" font-weight="700" letter-spacing="3.2" fill="currentColor"><textPath href="#circ">BE BEST ✦ СТАНЬ ЛУЧШЕЙ ВЕРСИЕЙ СЕБЯ ✦ </textPath></text></svg><b>😜</b></div>
+  <div class="container hero__inner">
+    <span class="eyebrow" data-reveal="up">Онлайн-школа иностранных языков · 10 лет</span>
+    <h1 class="h-mega hero__title" data-split>Заговори на&nbsp;языке <span class="hero__rotator"><span>English</span><span>Deutsch</span><span>Español</span><span>Italiano</span><span>Français</span><span>Português</span><span>Polski</span></span></h1>
+    <div class="hero__bottom">
+      <div class="flex" style="flex-direction:column;gap:28px">
+        <p class="lead" data-reveal="up" style="--d:.5s;max-width:560px">Оптимальное решение для тех, кто решил начать изучать иностранный язык или усовершенствовать свои знания. Живой язык вместо тяжёлой грамматики.</p>
+        <div class="hero__actions" data-reveal="up" style="--d:.65s"><button class="btn " type="button" data-modal-open><span class="btn__text"><span>Пробный урок бесплатно</span><span>Пробный урок бесплатно</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><a class="btn btn--ghost" href="test.html" ><span class="btn__text"><span>Узнать свой уровень</span><span>Узнать свой уровень</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
       </div>
-      <div class="hero-foot container"><span>* За даними Visual360</span><a href="#profession">Дослідити програму <i></i></a></div>
-    </section>
-
-    <section class="software-strip" aria-label="Програми курсу">
-      <div class="container software-list">
-        <span>3ds Max</span><i></i><span>Corona Renderer</span><i></i><span>Photoshop</span><i></i><span>Fusion Studio</span><i></i><span>Premiere Pro</span>
+      <div class="flex" style="flex-direction:column;gap:22px;align-items:flex-start;--d:.8s" data-reveal="up">
+        <div class="hero__avatars"><ul><li style="background:#d7ff3d;animation-delay:1.2s">А</li><li style="background:#8f78ff;animation-delay:1.3s">Д</li><li style="background:#4fd1ff;animation-delay:1.4s">В</li><li style="background:#ff6b4a;animation-delay:1.5s">О</li><li style="background:#ff5fa2;animation-delay:1.6s">К</li></ul><p><b>5000+</b><br>выпускников и по 10 новых каждый день</p></div>
+        <div class="hero__badges"><span class="pill">⭐ 4.9 рейтинг студентов</span><span class="pill">🌍 7 языков</span><span class="pill">🕐 уроки 24/7</span></div>
       </div>
-    </section>
-
-    <section class="proof section" aria-labelledby="proofTitle">
-      <div class="container">
-        <div class="section-intro reveal">
-          <p class="kicker kicker--dark"><span></span> Досвід, який можна перевірити</p>
-          <h2 id="proofTitle">Вчимо на реальних<br><em>робочих процесах</em></h2>
-          <p>Visual360 поєднує досвід студії та навчальну програму: від технічної бази до комунікації з клієнтами.</p>
-        </div>
-        <div class="stats-grid" id="statsGrid">
-          <article class="stat-card reveal"><strong data-count="11">0</strong><span>років у 3D-візуалізації</span><small>досвід студії</small></article>
-          <article class="stat-card reveal" data-delay="70"><strong data-count="40580" data-suffix="+">0</strong><span>виконаних візуалізацій</span><small>за даними Visual360</small></article>
-          <article class="stat-card reveal" data-delay="140"><strong data-count="12000" data-suffix="+">0</strong><span>випускників</span><small>за даними Visual360</small></article>
-          <article class="stat-card stat-card--accent reveal" data-delay="210"><strong data-count="570">0</strong><span>дизайнерів у мережі</span><small>потенційні робочі зв’язки</small></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="profession section" id="profession" aria-labelledby="professionTitle">
-      <div class="container profession-layout">
-        <div class="profession-copy reveal">
-          <p class="kicker"><span></span> Професія</p>
-          <h2 id="professionTitle">Навичка, що перетворює ідею <em>на простір</em></h2>
-          <p>3D-візуалізатор створює фотореалістичні зображення інтер’єрів за кресленнями й референсами дизайнера.</p>
-          <a class="text-button" href="https://www.youtube.com/watch?v=bFjq2q_dK-Y" target="_blank" rel="noreferrer" data-video="bFjq2q_dK-Y" data-video-title="Шляхи розвитку 3D-візуалізатора">Дізнатися про кар’єрні шляхи <svg aria-hidden="true"><use href="#i-play"/></svg></a>
-        </div>
-        <div class="skill-stack">
-          <article class="skill-card reveal"><span>01</span><svg aria-hidden="true"><use href="#i-layers"/></svg><div><h3>Моделювання</h3><p>Сцена, геометрія, модифікатори й точна робота з простором.</p></div></article>
-          <article class="skill-card reveal"><span>02</span><svg aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Матеріали та світло</h3><p>Фактури, відбиття, природне й штучне освітлення.</p></div></article>
-          <article class="skill-card reveal"><span>03</span><svg aria-hidden="true"><use href="#i-monitor"/></svg><div><h3>Рендер і постобробка</h3><p>Камери, Corona Renderer та фінальний результат у Photoshop.</p></div></article>
-          <article class="skill-card skill-card--gold reveal"><span>04</span><svg aria-hidden="true"><use href="#i-briefcase"/></svg><div><h3>Портфоліо та клієнти</h3><p>Презентація робіт, Instagram, LinkedIn і західний ринок.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="lab section" aria-labelledby="labTitle">
-      <div class="container">
-        <div class="section-intro section-intro--row reveal"><div><p class="kicker"><span></span> Render lab</p><h2 id="labTitle">Від сцени до<br><em>фінального кадру</em></h2></div><p>Перетягніть повзунок, щоб побачити, як світло, матеріали та постобробка змінюють сприйняття сцени.</p></div>
-        <div class="compare reveal" id="renderCompare" style="--split: 54%">
-          <img class="compare__base" src="https://static.tildacdn.one/tild6139-6264-4733-b164-386362663636/imgonline-com-ua-Aut.jpg" alt="3D-сцена до фінальної обробки" width="1600" height="944" loading="lazy">
-          <div class="compare__after"><img src="https://static.tildacdn.one/tild6139-6264-4733-b164-386362663636/imgonline-com-ua-Aut.jpg" alt="Фінальний фотореалістичний рендер" width="1600" height="944" loading="lazy"></div>
-          <span class="compare__label compare__label--before">Базовий рендер</span><span class="compare__label compare__label--after">Після обробки</span>
-          <input type="range" min="8" max="92" value="54" aria-label="Порівняти рендер до та після обробки">
-          <div class="compare__handle" aria-hidden="true"><svg><use href="#i-chevron"/></svg><svg><use href="#i-chevron"/></svg></div>
-        </div>
-        <div class="work-grid">
-          <a class="work-card work-card--wide reveal" href="https://www.youtube.com/watch?v=O73-_cZ-Ao8" target="_blank" rel="noreferrer" data-video="O73-_cZ-Ao8" data-video-title="Світлова анімація">
-            <img src="https://i.ytimg.com/vi/O73-_cZ-Ao8/maxresdefault.jpg" alt="Приклад світлової анімації інтер’єру" width="1280" height="720" loading="lazy"><span class="work-card__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="work-card__meta"><small>Premium module</small><strong>Світлова анімація</strong></span>
-          </a>
-          <a class="work-card reveal" href="https://www.youtube.com/watch?v=5lwp_twLoqE" target="_blank" rel="noreferrer" data-video="5lwp_twLoqE" data-video-title="Дитяча кімната">
-            <img src="https://static.tildacdn.one/tild6331-3566-4930-a136-363134633031/3f49d261-dc78-4531-b.jpg" alt="Панорама дитячої кімнати" width="1680" height="934" loading="lazy"><span class="work-card__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="work-card__meta"><small>360° panorama</small><strong>Дитяча кімната</strong></span>
-          </a>
-          <a class="work-card reveal" href="https://www.youtube.com/watch?v=223IFy-umyY" target="_blank" rel="noreferrer" data-video="223IFy-umyY" data-video-title="Проєкт Visual360 у Нью-Йорку">
-            <img src="https://i.ytimg.com/vi/223IFy-umyY/maxresdefault.jpg" alt="Проєкт Visual360 у Нью-Йорку" width="1280" height="720" loading="lazy"><span class="work-card__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="work-card__meta"><small>Studio case</small><strong>Проєкт у Нью-Йорку</strong></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="learning section" aria-labelledby="learningTitle">
-      <div class="container">
-        <div class="section-intro reveal"><p class="kicker kicker--dark"><span></span> Як проходить навчання</p><h2 id="learningTitle">Зрозумілий ритм.<br><em>Видимий прогрес.</em></h2></div>
-        <ol class="timeline">
-          <li class="reveal"><span>01</span><div><strong>Дивитесь короткий урок</strong><p>Відео по 5–10 хвилин без перевантаження теорією.</p></div></li>
-          <li class="reveal"><span>02</span><div><strong>Повторюєте у 3ds Max</strong><p>Кожен інструмент закріплюється практичним завданням.</p></div></li>
-          <li class="reveal"><span>03</span><div><strong>Отримуєте фідбек</strong><p>Куратори перевіряють домашні завдання та пояснюють помилки.</p></div></li>
-          <li class="reveal"><span>04</span><div><strong>Збираєте портфоліо</strong><p>Фінальна робота демонструє повний процес створення сцени.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="program section" id="program" aria-labelledby="programTitle">
-      <div class="container program-layout">
-        <div class="program-copy reveal"><p class="kicker"><span></span> 17 модулів</p><h2 id="programTitle">Програма без<br><em>сліпих зон</em></h2><p>Від інтерфейсу та геометрії до західного ринку, анімації й панорам 360°.</p><button class="button button--outline" type="button" data-open-lead data-interest="Програма курсу">Отримати повну програму <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-        <div class="program-accordion">
-          <details class="module reveal" open><summary><span>01–03</span><div><strong>Старт і база 3ds Max</strong><small>Інтерфейс, об’єкти, Editable Poly, модифікатори</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Встановлення та налаштування програм</li><li>Геометрія, осі, прив’язки, гарячі клавіші</li><li>Corona Renderer, модифікатори й практика</li></ul></details>
-          <details class="module reveal"><summary><span>04–08</span><div><strong>Інтер’єр і матеріали</strong><small>Стіни, світло, матеріали, наповнення, текстури</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Побудова приміщення за технічним завданням</li><li>Природне та штучне освітлення</li><li>Матеріали, UVW Map, декор і оптимізація</li></ul></details>
-          <details class="module reveal"><summary><span>09–12</span><div><strong>Рендер і комерційна практика</strong><small>Камери, Photoshop, реальні завдання, шаблони</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Композиція, Batch Render і фінальне світло</li><li>Постобробка у Photoshop</li><li>Практика на завданнях дизайнерів</li></ul></details>
-          <details class="module reveal"><summary><span>13–14</span><div><strong>Портфоліо та пошук клієнтів</strong><small>Instagram, LinkedIn, США та Європа</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Оформлення профілю та презентації</li><li>Пошук замовників і комунікація</li><li>Sales Navigator та LinkedHelper</li></ul></details>
-          <details class="module reveal"><summary><span>15–17</span><div><strong>Advanced і фінальний іспит</strong><small>Анімація, панорама 360°, портфоліо</small></div><i><svg aria-hidden="true"><use href="#i-chevron"/></svg></i></summary><ul><li>Fusion Studio та Premiere Pro</li><li>Панорами 360°</li><li>Фінальна сцена та захист портфоліо</li></ul></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="team section" aria-labelledby="teamTitle">
-      <div class="container team-layout">
-        <div class="team-photo reveal"><div class="team-photo__halo"></div><img src="https://static.tildacdn.one/tild3935-3461-4130-b938-306663393935/_2_1_1.png" alt="Співзасновники Visual360: Віктор Рогов, Артем Козлов та Олексій Коріновський" width="946" height="628" loading="lazy"><span>Visual360 team</span></div>
-        <div class="team-copy reveal"><p class="kicker"><span></span> Команда</p><h2 id="teamTitle">Практики, які працюють <em>у професії</em></h2><p>Команду створили фахівці студії Visual360. Навчальна система спирається на процеси, які використовують у роботі з реальними проєктами.</p><div class="founders"><div><strong>Віктор Рогов</strong><span>технічний напрям</span></div><div><strong>Артем Козлов</strong><span>робота з клієнтами</span></div><div><strong>Олексій Коріновський</strong><span>співзасновник</span></div></div></div>
-      </div>
-    </section>
-
-    <section class="formats section" id="formats" aria-labelledby="formatsTitle">
-      <div class="container">
-        <div class="section-intro section-intro--row reveal"><div><p class="kicker kicker--dark"><span></span> Формати участі</p><h2 id="formatsTitle">Оберіть свій<br><em>рівень підтримки</em></h2></div><p>Ціна та актуальна дата старту залежать від потоку. Залиште заявку, щоб менеджер надіслав умови без прихованих пунктів.</p></div>
-        <div class="format-grid">
-          <article class="format-card reveal">
-            <div class="format-card__top"><span>01</span><small>Самостійний темп</small></div>
-            <h3>База</h3>
-            <p>Технічний фундамент професії для самостійного проходження.</p>
-            <div class="format-card__section-title"><span>Програма</span><small>9 із 12 модулів</small></div>
-            <ol class="format-card__modules">
-              <li><b>модуль 1</b><span>Переднавчання</span></li>
-              <li><b>модуль 2</b><span>Знайомство</span></li>
-              <li><b>модуль 3</b><span>Створення стін</span></li>
-              <li><b>модуль 4</b><span>Освітлення</span></li>
-              <li><b>модуль 5</b><span>Матеріали</span></li>
-              <li><b>модуль 6</b><span>Наповнення інтер’єру</span></li>
-              <li><b>модуль 7</b><span>Текстурування</span></li>
-              <li><b>модуль 8</b><span>Підготовка до рендерингу</span></li>
-              <li><b>модуль 9</b><span>Постобробка рендерингу</span></li>
-              <li class="is-unavailable"><b>модуль 10</b><span>Шаблони налаштованих інтер’єрів</span></li>
-              <li class="is-unavailable"><b>модуль 11</b><span>Практика на реальних завданнях від дизайнерів</span></li>
-              <li class="is-unavailable"><b>модуль 12</b><span>Instagram для отримання клієнтів</span></li>
-            </ol>
-            <div class="format-card__section-title"><span>Можливості</span></div>
-            <ul class="format-card__features">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>5 програм для роботи візуалізатором</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Встановлення та налаштування програм з кураторами</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Доступ до чату потоку у Telegram</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Штат професійних кураторів</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Перевірка домашніх завдань кураторами</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Іспит після кожного модуля</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>База 3D-моделей заявленою вартістю $25 000</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>База готових матеріалів і текстур</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Пошук клієнтів у США та Європі</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Світлова анімація та панорама 360°</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Оформлення Instagram і пошук замовлень</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Приймання оплат із США, Європи та Канади</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Контроль оплат і фінансовий облік</span></li>
-            </ul>
-            <button class="button button--dark" type="button" data-open-lead data-interest="Тариф База">Дізнатися умови <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          </article>
-
-          <article class="format-card reveal" data-delay="90">
-            <div class="format-card__top"><span>02</span><small>З фідбеком кураторів</small></div>
-            <h3>Стандарт</h3>
-            <p>Повний шлях від нуля до комерційного портфоліо з перевірками.</p>
-            <div class="format-card__section-title"><span>Програма</span><small>12 із 12 модулів</small></div>
-            <ol class="format-card__modules">
-              <li><b>модуль 1</b><span>Переднавчання</span></li>
-              <li><b>модуль 2</b><span>Знайомство</span></li>
-              <li><b>модуль 3</b><span>Створення стін</span></li>
-              <li><b>модуль 4</b><span>Освітлення</span></li>
-              <li><b>модуль 5</b><span>Матеріали</span></li>
-              <li><b>модуль 6</b><span>Наповнення інтер’єру</span></li>
-              <li><b>модуль 7</b><span>Текстурування</span></li>
-              <li><b>модуль 8</b><span>Підготовка до рендерингу</span></li>
-              <li><b>модуль 9</b><span>Постобробка рендерингу</span></li>
-              <li><b>модуль 10</b><span>Шаблони налаштованих інтер’єрів</span></li>
-              <li><b>модуль 11</b><span>Практика на реальних завданнях від дизайнерів</span></li>
-              <li><b>модуль 12</b><span>Instagram для отримання клієнтів</span></li>
-            </ol>
-            <div class="format-card__section-title"><span>Можливості</span></div>
-            <ul class="format-card__features">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>5 програм для роботи візуалізатором</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Встановлення та налаштування програм з кураторами</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Доступ до чату потоку у Telegram</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Штат професійних кураторів</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Перевірка домашніх завдань кураторами</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Іспит після кожного модуля</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>База 3D-моделей заявленою вартістю $25 000</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>База готових матеріалів і текстур</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Пошук клієнтів у США та Європі</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Світлова анімація та панорама 360°</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Оформлення Instagram і пошук замовлень</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Приймання оплат із США, Європи та Канади</span></li>
-              <li class="is-unavailable"><svg aria-hidden="true"><use href="#i-x"/></svg><span>Контроль оплат і фінансовий облік</span></li>
-            </ul>
-            <button class="button button--dark" type="button" data-open-lead data-interest="Тариф Стандарт">Дізнатися умови <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          </article>
-
-          <article class="format-card format-card--premium reveal" data-delay="180">
-            <div class="premium-label">Найповніший формат</div>
-            <div class="format-card__top"><span>03</span><small>Кар’єрний трек</small></div>
-            <h3>Преміум</h3>
-            <p>Advanced-інструменти, міжнародний ринок і супровід до результату.</p>
-            <div class="format-card__section-title"><span>Програма</span><small>12 із 12 модулів</small></div>
-            <ol class="format-card__modules">
-              <li><b>модуль 1</b><span>Переднавчання</span></li>
-              <li><b>модуль 2</b><span>Знайомство</span></li>
-              <li><b>модуль 3</b><span>Створення стін</span></li>
-              <li><b>модуль 4</b><span>Освітлення</span></li>
-              <li><b>модуль 5</b><span>Матеріали</span></li>
-              <li><b>модуль 6</b><span>Наповнення інтер’єру</span></li>
-              <li><b>модуль 7</b><span>Текстурування</span></li>
-              <li><b>модуль 8</b><span>Підготовка до рендерингу</span></li>
-              <li><b>модуль 9</b><span>Постобробка рендерингу</span></li>
-              <li><b>модуль 10</b><span>Шаблони налаштованих інтер’єрів</span></li>
-              <li><b>модуль 11</b><span>Практика на реальних завданнях від дизайнерів</span></li>
-              <li><b>модуль 12</b><span>Instagram для отримання клієнтів</span></li>
-            </ol>
-            <div class="format-card__section-title"><span>Можливості</span></div>
-            <ul class="format-card__features">
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>5 програм для роботи візуалізатором</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Встановлення та налаштування програм з кураторами</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Доступ до чату потоку у Telegram</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Штат професійних кураторів</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Перевірка домашніх завдань кураторами</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Іспит після кожного модуля</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>База 3D-моделей заявленою вартістю $25 000</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>База готових матеріалів і текстур</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Пошук клієнтів у США та Європі</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Урок «Як створювати світлову анімацію»</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Урок «Як створювати панораму 360°»</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Оформлення Instagram і пошук замовлень</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Приймання оплат із США, Європи та Канади</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Контроль оплат і фінансовий облік</span></li>
-              <li class="is-bonus"><svg aria-hidden="true"><use href="#i-spark"/></svg><span>Онлайн-марафон «Результат» із супроводом</span></li>
-            </ul>
-            <button class="button button--gold" type="button" data-open-lead data-interest="Тариф Преміум">Обрати Преміум <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="stories section" id="stories" aria-labelledby="storiesTitle">
-      <div class="container">
-        <div class="section-intro reveal"><p class="kicker"><span></span> Історії студентів</p><h2 id="storiesTitle">Результат має<br><em>людське обличчя</em></h2></div>
-        <div class="stories-grid">
-          <a class="story story--large reveal" href="https://www.youtube.com/watch?v=8a_gOtCxS10" target="_blank" rel="noreferrer" data-video="8a_gOtCxS10" data-video-title="Історія Андрія"><img src="https://static.tildacdn.one/tild3730-6432-4465-b539-373632343935/Frame_7_1.png" alt="Відеоінтерв’ю з випускником Андрієм" width="770" height="638" loading="lazy"><span class="story__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="story__copy"><small>Андрій, випускник</small><strong>Почав з нуля та працює віддалено з-за кордону</strong></span></a>
-          <a class="story reveal" href="https://www.youtube.com/watch?v=rBkQnDs1hP4" target="_blank" rel="noreferrer" data-video="rBkQnDs1hP4" data-video-title="Історія Тетяни"><img src="https://static.tildacdn.one/tild3933-3664-4736-b732-666163616462/Frame_4.jpg" alt="Відеоінтерв’ю з випускницею Тетяною" width="385" height="318" loading="lazy"><span class="story__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="story__copy"><small>Тетяна, випускниця</small><strong>Поєднала навчання з декретом</strong></span></a>
-          <a class="reviews-card reveal" href="https://www.instagram.com/visual360_official/" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg><div><small>Більше відгуків</small><strong>@visual360_official</strong></div><svg aria-hidden="true"><use href="#i-external"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq section" id="faq" aria-labelledby="faqTitle">
-      <div class="container faq-layout">
-        <div class="faq-copy reveal"><p class="kicker"><span></span> FAQ</p><h2 id="faqTitle">Перед стартом<br><em>важливо знати</em></h2><p>Не знайшли відповіді? Менеджер допоможе перевірити комп’ютер і підібрати формат.</p><button class="text-button" type="button" data-open-lead data-interest="Запитання про курс">Поставити запитання <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-        <div class="faq-list">
-          <details class="faq-item reveal"><summary>Чи підійде курс, якщо я ніколи не працював у 3D?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Так. Програма починається зі встановлення програм, інтерфейсу, навігації та базових об’єктів. Далі складність зростає поступово.</p></details>
-          <details class="faq-item reveal"><summary>Який комп’ютер потрібен для старту?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Мінімальні вимоги, заявлені школою: Windows 10 64-bit, процесор від 2 ядер і 2 ГГц, 4 ГБ ОЗУ, відеокарта від 512 МБ та диск від 128 ГБ. Для комфортної роботи краще уточнити конфігурацію перед оплатою.</p></details>
-          <details class="faq-item reveal"><summary>Скільки часу доступні матеріали?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Доступ до навчальної платформи надається на один рік. Уроки тривають у середньому 5–10 хвилин.</p></details>
-          <details class="faq-item reveal"><summary>Коли працюють куратори?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Підтримка працює з понеділка по п’ятницю з 10:00 до 22:00, у суботу та неділю до 18:00.</p></details>
-          <details class="faq-item reveal"><summary>Чи гарантує курс працевлаштування або дохід?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Результат залежить від практики, якості портфоліо, ринку й активності студента. Курс дає професійні та кар’єрні інструменти, але не може гарантувати конкретний дохід.</p></details>
-          <details class="faq-item reveal"><summary>Скільки коштує навчання?<span><svg aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><p>Вартість залежить від формату й актуального потоку. Залиште заявку, щоб отримати ціну, дату старту та варіанти оплати до прийняття рішення.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="final-cta" aria-labelledby="finalTitle">
-      <div class="final-cta__grid" aria-hidden="true"></div>
-      <div class="container final-layout">
-        <div class="final-copy reveal"><p class="kicker"><span></span> Наступний крок</p><h2 id="finalTitle">Перевірте, чи підходить вам <em>3D-візуалізація</em></h2><p>Залиште контакти. Менеджер надішле програму, актуальну вартість і допоможе перевірити технічні вимоги.</p><ul><li><svg aria-hidden="true"><use href="#i-check"/></svg> Без оплати на цьому кроці</li><li><svg aria-hidden="true"><use href="#i-check"/></svg> Відповідь на запитання до рішення</li></ul></div>
-        <form class="lead-form reveal" id="mainLeadForm" novalidate>
-          <input type="hidden" name="interest" value="Загальна консультація">
-          <label><span>Ваше ім’я</span><input type="text" name="name" autocomplete="name" required placeholder="Як до вас звертатися?"><small class="field-error" role="alert"></small></label>
-          <label><span>Номер телефону</span><input type="tel" name="phone" autocomplete="tel" required placeholder="+380 XX XXX XX XX"><small class="field-error" role="alert"></small></label>
-          <button class="button button--gold" type="submit">Отримати програму й умови <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <p>Натискаючи кнопку, ви погоджуєтесь на обробку даних і можете ознайомитися з <a href="https://visual360-studio.com/dogovor" target="_blank" rel="noreferrer">договором оферти</a>.</p>
-          <div class="form-status" role="status" aria-live="polite"></div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand"><a class="logo" href="#top"><img src="https://static.tildacdn.one/tild3865-3437-4235-a165-666165653132/Visual_360.png" alt="Visual360" width="104" height="104" loading="lazy"></a><p>Освіта у сфері архітектурної 3D-візуалізації.</p></div>
-      <nav aria-label="Навігація у футері"><h3>Навігація</h3><a href="#profession">Професія</a><a href="#program">Програма</a><a href="#formats">Формати</a><a href="#faq">FAQ</a></nav>
-      <div class="footer-contact"><h3>Контакти</h3><a href="tel:+380632007594"><svg aria-hidden="true"><use href="#i-phone"/></svg> +380 63 200 75 94</a><span><svg aria-hidden="true"><use href="#i-location"/></svg> Київ, вул. Ярославська, 58</span><a href="https://www.instagram.com/visual360_official/" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg> Instagram</a></div>
-      <div class="footer-cta"><h3>Готові почати?</h3><button class="button button--gold" type="button" data-open-lead data-interest="Футер">Обрати навчання <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
     </div>
-    <div class="footer-bottom"><div class="container"><span>Дизайн-концепт для презентації, 2026</span><a href="https://visual360-studio.com/dogovor" target="_blank" rel="noreferrer">Договір оферти <svg aria-hidden="true"><use href="#i-external"/></svg></a></div></div>
-  </footer>
+  </div>
+  <div class="scroll-cue"><span>Скролл</span><i></i></div>
+</section>
 
-  <dialog class="lead-modal" id="leadModal">
-    <button class="modal-close" type="button" data-close-dialog aria-label="Закрити форму"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-    <div class="lead-modal__copy"><p class="kicker kicker--dark"><span></span> Консультація</p><h2>Знайдемо ваш формат навчання</h2><p>Менеджер надішле програму, актуальну вартість і відповість на запитання.</p></div>
-    <form class="lead-form lead-form--modal" id="modalLeadForm" novalidate>
-      <input type="hidden" name="interest" value="Консультація">
-      <label><span>Ваше ім’я</span><input type="text" name="name" autocomplete="name" required placeholder="Як до вас звертатися?"><small class="field-error" role="alert"></small></label>
-      <label><span>Номер телефону</span><input type="tel" name="phone" autocomplete="tel" required placeholder="+380 XX XXX XX XX"><small class="field-error" role="alert"></small></label>
-      <button class="button button--dark" type="submit">Зв’язатися з менеджером <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <p>Надсилаючи форму, ви погоджуєтесь на обробку персональних даних.</p>
-      <div class="form-status" role="status" aria-live="polite"></div>
+<div class="marquee marquee--tape " data-mspeed="0.8" data-dir="left" aria-hidden="true"><div class="marquee__track"><div class="marquee__group"><span class="marquee__item">Hello</span><span class="marquee__item">Hallo</span><span class="marquee__item">¡Hola!</span><span class="marquee__item">Ciao</span><span class="marquee__item">Bonjour</span><span class="marquee__item">Olá</span><span class="marquee__item">Cześć</span><span class="marquee__item">Привет</span><span class="marquee__item">Сәлем</span><span class="marquee__item">Be Best</span><span class="marquee__item">Speak up</span></div></div></div>
+
+<section class="section section--paper">
+  <div class="container">
+    <span class="eyebrow" data-reveal="up">Наш подход</span>
+    <p class="statement mt" data-statement>Наша цель — не нагружать студентов тяжёлой грамматикой, делая из них филологов. Мы учим <span class="hl">настоящему, живому языку</span> <span class="inline-chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#012169"/><path d="M0 0l60 60M60 0L0 60" stroke="#fff" stroke-width="12"/><path d="M0 0l60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0v60M0 30h60" stroke="#fff" stroke-width="18"/><path d="M30 0v60M0 30h60" stroke="#C8102E" stroke-width="10"/></svg></span> — тому, который вы услышите в магазине, который позволит общаться, заводить знакомства <span class="inline-chip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#AA151B"/><rect y="15" width="60" height="30" fill="#F1BF00"/></svg></span> и чётко формулировать свои мысли на иностранном языке.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container"><div class="grid grid-4"><div class="stat" data-reveal="up" style="--d:0.0s"><div class="stat__num" data-count="10" data-suffix="">0</div><p class="stat__label">лет учим и дружим с нашими студентами</p></div><div class="stat" data-reveal="up" style="--d:0.1s"><div class="stat__num" data-count="5000" data-suffix="+">0</div><p class="stat__label">выпускников и по 10 новых каждый день</p></div><div class="stat" data-reveal="up" style="--d:0.2s"><div class="stat__num" data-count="33" data-suffix="">0</div><p class="stat__label">курса преподаём одновременно</p></div><div class="stat" data-reveal="up" style="--d:0.3s"><div class="stat__num" data-count="70" data-suffix="%">0</div><p class="stat__label">времени урока говорит и практикуется студент</p></div></div></div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div><span class="eyebrow" data-reveal="up">Кратко о школе</span><h2 class="h-l mt-s" data-split>Почему с BeBest получается</h2></div>
+      <p class="lead" data-reveal="up">Мы не конвейер. Нам важно, чтобы обучение основывалось на передаче опыта и дружеской коммуникации.</p>
+    </div>
+    <div class="bento">
+      <div class="bento-cell bento-cell--violet b-wide" data-reveal="up" data-tilt="3">
+        <span class="bento-cell__label">practice</span>
+        <div class="bento-cell__big"><span data-count="70" data-suffix="%">0</span></div>
+        <p>70% времени на уроке говорит и практикуется студент — знания сразу применяются в диалогах с преподавателем и группой.</p>
+        <div class="bento-meter" style="--w:70%"><i></i></div>
+      </div>
+      <div class="bento-cell bento-cell--ink" data-reveal="up" style="--d:.1s" data-tilt="4">
+        <span class="bento-cell__label" style="color:var(--lime)">languages</span>
+        <div class="bento-cell__big">7</div>
+        <div class="bento-langs"><img class="" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"><img class="" src="assets/img/flags/de.svg" alt="Немецкий" width="40" height="40" loading="lazy"><img class="" src="assets/img/flags/es.svg" alt="Испанский" width="40" height="40" loading="lazy"><img class="" src="assets/img/flags/it.svg" alt="Итальянский" width="40" height="40" loading="lazy"><img class="" src="assets/img/flags/fr.svg" alt="Французский" width="40" height="40" loading="lazy"><img class="" src="assets/img/flags/pt.svg" alt="Португальский" width="40" height="40" loading="lazy"><img class="" src="assets/img/flags/pl.svg" alt="Польский" width="40" height="40" loading="lazy"></div>
+      </div>
+      <div class="bento-cell b-tall" data-reveal="up" style="--d:.15s">
+        <span class="bento-cell__label">easy!</span>
+        <h3 class="h-m">Мобильное приложение для учеников</h3>
+        <p>Домашние задания, словарь и прогресс — всегда в кармане.</p>
+        <div class="phone-mock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="bento-cell bento-cell--lime" data-reveal="up" style="--d:.2s" data-tilt="4">
+        <span class="bento-cell__label">deadline</span>
+        <h3 class="h-m">Результат к сроку</h3>
+        <p>Программы рассчитаны на достижение результата за определённое количество занятий.</p>
+      </div>
+      <div class="bento-cell" data-reveal="up" style="--d:.25s" data-tilt="4">
+        <span class="bento-cell__label">LMS</span>
+        <h3 class="h-m">Своя платформа</h3>
+        <p>Learning management system: собственная платформа для онлайн-обучения.</p>
+      </div>
+      <div class="bento-cell bento-cell--coral" data-reveal="up" style="--d:.1s" data-tilt="4">
+        <span class="bento-cell__label">quality</span>
+        <h3 class="h-m">Контроль качества</h3>
+        <p>Каждые полгода преподаватели проходят квалификацию, методисты следят за качеством.</p>
+      </div>
+      <div class="bento-cell bento-cell--ink" data-reveal="up" style="--d:.15s" data-tilt="4">
+        <span class="bento-cell__label" style="color:var(--lime)">grammar</span>
+        <h3 class="h-m">Просто о сложном</h3>
+        <p style="opacity:.75">Показываем, как работает язык в жизни, и объясняем грамматику простым языком.</p>
+      </div>
+      <div class="bento-cell b-half" data-reveal="up">
+        <span class="bento-cell__label">friends</span>
+        <div class="flex between center gap"><h3 class="h-m">10 лет учим и дружим с нашими студентами</h3><span class="bento-cell__emoji">🤝</span></div>
+      </div>
+      <div class="bento-cell bento-cell--violet b-half" data-reveal="up" style="--d:.1s">
+        <span class="bento-cell__label">mood</span>
+        <div class="flex between center gap"><h3 class="h-m">Наш любимый эмоджи в чатах со студентами</h3><span class="bento-cell__emoji" style="animation-delay:-2s">😜</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container orbit-wrap">
+    <div>
+      <span class="eyebrow" data-reveal="up">7 языков · 50+ программ</span>
+      <h2 class="h-l mt-s" data-split>Выберите язык, который изменит вашу жизнь</h2>
+      <div class="lang-list mt"><a class="lang-row" href="languages/english.html" data-reveal="up" style="--d:0.00s"><img class="" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"><div><b>Английский</b><small>English · 22 программ</small></div><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="lang-row" href="languages/german.html" data-reveal="up" style="--d:0.05s"><img class="" src="assets/img/flags/de.svg" alt="Немецкий" width="40" height="40" loading="lazy"><div><b>Немецкий</b><small>Deutsch · 12 программ</small></div><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="lang-row" href="languages/spanish.html" data-reveal="up" style="--d:0.10s"><img class="" src="assets/img/flags/es.svg" alt="Испанский" width="40" height="40" loading="lazy"><div><b>Испанский</b><small>Español · 7 программ</small></div><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="lang-row" href="languages/italian.html" data-reveal="up" style="--d:0.15s"><img class="" src="assets/img/flags/it.svg" alt="Итальянский" width="40" height="40" loading="lazy"><div><b>Итальянский</b><small>Italiano · 6 программ</small></div><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="lang-row" href="languages/french.html" data-reveal="up" style="--d:0.20s"><img class="" src="assets/img/flags/fr.svg" alt="Французский" width="40" height="40" loading="lazy"><div><b>Французский</b><small>Français · 7 программ</small></div><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="lang-row" href="languages/portuguese.html" data-reveal="up" style="--d:0.25s"><img class="" src="assets/img/flags/pt.svg" alt="Португальский" width="40" height="40" loading="lazy"><div><b>Португальский</b><small>Português · 3 программ</small></div><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="lang-row" href="languages/polish.html" data-reveal="up" style="--d:0.30s"><img class="" src="assets/img/flags/pl.svg" alt="Польский" width="40" height="40" loading="lazy"><div><b>Польский</b><small>Polski · 2 программ</small></div><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
+    <div class="orbit" data-reveal="scale">
+      <div class="orbit__ring" data-spin="0.16"><div class="orbit__item" data-a="-1.5708" style="left:50.00%;top:0.00%"><a href="languages/english.html"><img class="" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"><span>English</span></a></div><div class="orbit__item" data-a="0.0000" style="left:100.00%;top:50.00%"><a href="languages/german.html"><img class="" src="assets/img/flags/de.svg" alt="Немецкий" width="40" height="40" loading="lazy"><span>Deutsch</span></a></div><div class="orbit__item" data-a="1.5708" style="left:50.00%;top:100.00%"><a href="languages/spanish.html"><img class="" src="assets/img/flags/es.svg" alt="Испанский" width="40" height="40" loading="lazy"><span>Español</span></a></div><div class="orbit__item" data-a="3.1416" style="left:0.00%;top:50.00%"><a href="languages/italian.html"><img class="" src="assets/img/flags/it.svg" alt="Итальянский" width="40" height="40" loading="lazy"><span>Italiano</span></a></div></div>
+      <div class="orbit__ring orbit__ring--2" data-spin="-0.24"><div class="orbit__item" data-a="0.5236" style="left:93.30%;top:75.00%"><a href="languages/french.html"><img class="" src="assets/img/flags/fr.svg" alt="Французский" width="40" height="40" loading="lazy"><span>Français</span></a></div><div class="orbit__item" data-a="2.6180" style="left:6.70%;top:75.00%"><a href="languages/portuguese.html"><img class="" src="assets/img/flags/pt.svg" alt="Португальский" width="40" height="40" loading="lazy"><span>Português</span></a></div><div class="orbit__item" data-a="4.7124" style="left:50.00%;top:0.00%"><a href="languages/polish.html"><img class="" src="assets/img/flags/pl.svg" alt="Польский" width="40" height="40" loading="lazy"><span>Polski</span></a></div></div>
+      <div class="orbit__core"><div><b>7</b><small>языков</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="hscroll">
+  <div class="hscroll__sticky">
+    <div class="container"><span class="eyebrow">Путь студента</span><h2 class="h-l mt-s">Как проходит обучение</h2></div>
+    <div class="hscroll__track">
+      <article class="step-card"><div class="step-card__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></div><div><h3>Пробный урок</h3><p class="mt-s">Обучение начинается с бесплатного пробного урока — знакомитесь с преподавателем и нашим подходом.</p></div><span class="step-card__n">01</span></article>
+      <article class="step-card"><div class="step-card__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg></div><div><h3>Удобный формат</h3><p class="mt-s">Индивидуально, в мини-группах (2–4 студента) или в группах до 8 человек — на интерактивной платформе школы.</p></div><span class="step-card__n">02</span></article>
+      <article class="step-card"><div class="step-card__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><h3>Программа под вашу цель</h3><p class="mt-s">Преподаватель составит программу уроков для ваших целей и порекомендует количество уроков для освоения уровня.</p></div><span class="step-card__n">03</span></article>
+      <article class="step-card"><div class="step-card__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg></div><div><h3>Сертификат уровня</h3><p class="mt-s">После финального теста в конце каждого уровня вы получаете персонализированный сертификат.</p></div><span class="step-card__n">04</span></article>
+      <article class="step-card" style="background:var(--violet);border-color:var(--violet);justify-content:center;align-items:flex-start"><h3>Готовы начать?</h3><p>Первый урок — бесплатно.</p><button class="btn " type="button" data-modal-open><span class="btn__text"><span>Хочу пробный урок</span><span>Хочу пробный урок</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></article>
+    </div>
+    <div class="hscroll__bar"><i></i></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div><span class="eyebrow" data-reveal="up">Популярно сейчас</span><h2 class="h-l mt-s" data-split>Курсы, которые выбирают чаще всего</h2></div>
+      <div data-reveal="up"><a class="btn btn--ghost" href="courses.html" ><span class="btn__text"><span>Все 50+ курсов</span><span>Все 50+ курсов</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
+    <div class="grid grid-4" data-stagger><a class="course-card" href="courses/anglijskij-dlya-nachinayushchih.html" style="--c:#4fd1ff" data-tags="english adults beginner" data-cursor="Открыть">
+  <div class="course-card__top"><span class="course-card__tag">С нуля</span><img class="course-card__flag" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"></div>
+  <h3 class="course-card__title">Английский для начинающих</h3>
+  <p class="course-card__text">С нуля до уверенного A2: алфавит, базовая грамматика и первые диалоги.</p>
+  <div class="course-card__go"><span>Английский</span><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</a><a class="course-card" href="courses/razgovornyj-anglijskij.html" style="--c:#4fd1ff" data-tags="english adults" data-cursor="Открыть">
+  <div class="course-card__top"><span class="course-card__tag">Взрослым</span><img class="course-card__flag" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"></div>
+  <h3 class="course-card__title">Разговорный английский</h3>
+  <p class="course-card__text">70% урока — говорите вы. Снимаем языковой барьер навсегда.</p>
+  <div class="course-card__go"><span>Английский</span><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</a><a class="course-card" href="courses/intensivnyj-kurs-anglijskogo.html" style="--c:#4fd1ff" data-tags="english adults" data-cursor="Открыть">
+  <div class="course-card__top"><span class="course-card__tag">Взрослым</span><img class="course-card__flag" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"></div>
+  <h3 class="course-card__title">Интенсивный английский</h3>
+  <p class="course-card__text">Максимум результата в сжатые сроки: уровень за 2–3 месяца.</p>
+  <div class="course-card__go"><span>Английский</span><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</a><a class="course-card" href="courses/kursy-anglijskogo-s-nositelem-yazyka.html" style="--c:#4fd1ff" data-tags="english adults kids" data-cursor="Открыть">
+  <div class="course-card__top"><span class="course-card__tag">Детям</span><img class="course-card__flag" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"></div>
+  <h3 class="course-card__title">Английский с носителем</h3>
+  <p class="course-card__text">Живое произношение, акценты и культура — от тех, для кого язык родной.</p>
+  <div class="course-card__go"><span>Английский</span><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</a><a class="course-card" href="courses/angliyskiy-dlya-detey.html" style="--c:#4fd1ff" data-tags="english kids" data-cursor="Открыть">
+  <div class="course-card__top"><span class="course-card__tag">Детям</span><img class="course-card__flag" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"></div>
+  <h3 class="course-card__title">Английский для детей</h3>
+  <p class="course-card__text">Игры, песни и мультики — дети учат язык с удовольствием.</p>
+  <div class="course-card__go"><span>Английский</span><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</a><a class="course-card" href="courses/ielts-podgotovka.html" style="--c:#4fd1ff" data-tags="english adults exams" data-cursor="Открыть">
+  <div class="course-card__top"><span class="course-card__tag">Экзамен</span><img class="course-card__flag" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"></div>
+  <h3 class="course-card__title">Подготовка к IELTS</h3>
+  <p class="course-card__text">Стратегии всех четырёх модулей и пробные тесты для высокого балла.</p>
+  <div class="course-card__go"><span>Английский</span><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</a><a class="course-card" href="courses/anglijskij-dlya-it.html" style="--c:#4fd1ff" data-tags="english adults business" data-cursor="Открыть">
+  <div class="course-card__top"><span class="course-card__tag">Карьера</span><img class="course-card__flag" src="assets/img/flags/gb.svg" alt="Английский" width="40" height="40" loading="lazy"></div>
+  <h3 class="course-card__title">Английский для IT</h3>
+  <p class="course-card__text">Стендапы, код-ревью, документация и собеседования в международные компании.</p>
+  <div class="course-card__go"><span>Английский</span><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</a><a class="course-card" href="courses/german-real-talk.html" style="--c:#ffd23d" data-tags="german adults" data-cursor="Открыть">
+  <div class="course-card__top"><span class="course-card__tag">Взрослым</span><img class="course-card__flag" src="assets/img/flags/de.svg" alt="Немецкий" width="40" height="40" loading="lazy"></div>
+  <h3 class="course-card__title">Разговорный немецкий</h3>
+  <p class="course-card__text">Немецкий для жизни, работы и путешествий — говорим с первого урока.</p>
+  <div class="course-card__go"><span>Немецкий</span><span class="course-card__arrow"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</a></div>
+  </div>
+</section>
+
+<section class="section section--paper" id="price">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow" data-reveal="up">Стоимость</span>
+      <h2 class="h-l" data-split>Выберите свой формат</h2>
+      <p class="lead" data-reveal="up">Первый урок — бесплатно. Платите только за результат, который чувствуете.</p>
+    </div>
+    <div class="grid grid-3" data-stagger><article class="price-card" data-tilt="4">
+  <div class="price-card__name">BASE</div>
+  <p class="price-card__desc">Экономичный пакет для тех, кто ценит дисциплину и готов заниматься по фиксированному расписанию.</p>
+  <div class="price-card__price">от 6 472 ₸<small>за урок</small></div>
+  <ul class="price-card__list"><li class=""><span><b>Сертифицированный преподаватель</b> с опытом до 2-х лет</span></li><li class=""><span><b>Персонализированный сертификат</b> о достижении уровня</span></li><li class=""><span><b>Progress check</b> — 5 видеопроверок в год с сохранением записей</span></li><li class="is-off"><span>Бесплатная консультация по составлению резюме</span></li><li class="is-off"><span>Персональный видеоотчёт от методиста</span></li></ul>
+  <div class="price-card__gift">🎁 До 80 живых разговорных клубов в подарок при оплате в течение 60 минут после демо-урока</div>
+  <button class="btn btn--block btn--violet" type="button" data-modal-open data-course="Тариф BASE"><span class="btn__text"><span>Хочу демо-урок</span><span>Хочу демо-урок</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</article><article class="price-card price-card--featured" data-tilt="4"><span class="price-card__badge">Хит</span>
+  <div class="price-card__name">OPTIMAL</div>
+  <p class="price-card__desc">Оптимальный выбор для студентов, которым важен гибкий график и дополнительные возможности.</p>
+  <div class="price-card__price">от 7 397 ₸<small>за урок</small></div>
+  <ul class="price-card__list"><li class=""><span>Опытный преподаватель <b>с международными сертификатами (TESOL, TKT)</b>, стаж от 5 лет</span></li><li class=""><span><b>Персонализированный сертификат</b> о достижении уровня</span></li><li class=""><span><b>Progress check</b> — 5 видеопроверок в год + персональный видеоотчёт от методиста</span></li><li class=""><span>Бесплатная консультация по составлению резюме</span></li><li class=""><span>Гибкий график занятий</span></li></ul>
+  <div class="price-card__gift">🎁 До 80 живых разговорных клубов в подарок при оплате в течение 60 минут после демо-урока</div>
+  <button class="btn btn--block " type="button" data-modal-open data-course="Тариф OPTIMAL"><span class="btn__text"><span>Хочу демо-урок</span><span>Хочу демо-урок</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</article><article class="price-card" data-tilt="4">
+  <div class="price-card__name">PREMIUM</div>
+  <p class="price-card__desc">Премиальный пакет с максимальной гибкостью, индивидуальным сопровождением и расширенными привилегиями.</p>
+  <div class="price-card__price">от 10 633 ₸<small>за урок</small></div>
+  <ul class="price-card__list"><li class=""><span>Ведущие преподаватели <b>с 10+ годами опыта</b>, носители языка или специалисты, <b>живущие в стране языка</b></span></li><li class=""><span><b>Персонализированный сертификат</b> о достижении уровня</span></li><li class=""><span><b>Progress check</b> — полный цикл видеопроверок + видеоотчёт с рекомендациями методиста</span></li><li class=""><span>Бесплатная консультация по составлению резюме</span></li><li class=""><span>Индивидуальное сопровождение</span></li></ul>
+  <div class="price-card__gift">🎁 До 80 живых разговорных клубов в подарок</div>
+  <button class="btn btn--block btn--violet" type="button" data-modal-open data-course="Тариф PREMIUM"><span class="btn__text"><span>Хочу демо-урок</span><span>Хочу демо-урок</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</article></div>
+    <div class="mt-l" style="text-align:center" data-reveal="up"><a class="link-arrow" href="price.html">Сравнить все тарифы подробно <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<section class="section section--violet" style="overflow:hidden">
+  <div class="blob blob--lime" style="width:500px;height:500px;right:-150px;top:-100px;opacity:.35"></div>
+  <div class="container grid grid-2 center" style="position:relative">
+    <div>
+      <span class="eyebrow" style="color:#fff" data-reveal="up">Для бизнеса</span>
+      <h2 class="h-l mt-s" data-split>Корпоративное обучение языкам</h2>
+      <p class="lead mt" style="color:rgba(255,255,255,.85)" data-reveal="up">Хотите, чтобы сотрудники свободно заговорили на иностранном языке, вели переговоры или деловую переписку? Мы поможем!</p>
+      <div class="mt" data-reveal="up"><a class="btn btn--ink" href="courses/korporativnyj-anglijskij.html" ><span class="btn__text"><span>Подробнее для компаний</span><span>Подробнее для компаний</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
+    <ul class="grid" data-stagger style="gap:14px">
+      <li class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><b class="h-s">📅 Персональные графики</b><p style="opacity:.8;margin-top:6px">Обучение онлайн в удобное для каждого сотрудника время.</p></li>
+      <li class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><b class="h-s">👥 Индивидуально или в группе</b><p style="opacity:.8;margin-top:6px">С коллегами — дешевле и с командным духом.</p></li>
+      <li class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><b class="h-s">🎯 Пробный урок каждому</b><p style="opacity:.8;margin-top:6px">Подберём преподавателя под каждого сотрудника.</p></li>
+      <li class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)"><b class="h-s">💸 Гибкие цены</b><p style="opacity:.8;margin-top:6px">Система скидок для корпоративных клиентов.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container founder">
+    <div class="founder__portrait" data-reveal="clip" data-tilt="4">
+      <span class="ring"></span><span class="ring"></span><span class="initials" data-speed="-0.06">ВЗ</span>
+      <span class="tag">15 лет в преподавании</span>
+    </div>
+    <div class="flex" style="flex-direction:column;gap:26px">
+      <span class="eyebrow" data-reveal="up">Основательница школы</span>
+      <p class="founder__quote" data-split>Стань собой — самым лучшим собой!</p>
+      <div class="founder__text" data-reveal="up">
+        <p>Мне всегда очень везло с учителями! Однажды учительница химии дала мне прочитать стихотворение, в котором была эта строка. Мне кажется, именно так и родилось название школы BeBest.</p>
+        <p>Я не жду от студентов, что они выучат всё и сразу, но <b>важно сегодня быть чуточку лучше и знать чуточку больше, чем вчера.</b> Мой бизнес — не конвейер. <b>Нам важен каждый клиент и каждая маленькая победа над собой.</b></p>
+        <p>Моя семья сегодня насчитывает более 5000 человек — это все студенты BeBest и наш замечательный коллектив. <b>Мы помогаем сделать жизнь лучше, возможности — реальными, хорошее образование — доступным.</b></p>
+      </div>
+      <div class="founder__sign" data-reveal="up">Валентина Залевская<small>Основательница BeBest, практикующий педагог</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div><span class="eyebrow" data-reveal="up">Команда</span><h2 class="h-l mt-s" data-split>Наши преподаватели</h2></div>
+      <div data-reveal="up" class="flex wrap gap center"><p class="lead">Каждые полгода — квалификация. 3 из 10 кандидатов проходят отбор.</p><a class="btn btn--ghost" href="teachers.html" ><span class="btn__text"><span>Все преподаватели</span><span>Все преподаватели</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
+    <div class="grid grid-4" data-stagger><article class="teacher" data-tags="english" data-tilt="5">
+  <div class="teacher__avatar" style="--av:#d7ff3d"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path fill="#0d0b1f" d="M44.7,-58.4C57.2,-48.3,66.1,-33.9,70.6,-17.8C75.1,-1.7,75.2,16.1,67.6,29.9C60,43.7,44.6,53.5,28.4,60.8C12.2,68.1,-4.8,72.9,-21.6,69.6C-38.4,66.3,-55,54.9,-64.6,39.3C-74.2,23.7,-76.8,3.9,-72.2,-13.6C-67.6,-31.1,-55.8,-46.3,-41.4,-56.1C-27,-65.9,-10,-70.3,4.7,-75.9C19.4,-81.5,32.2,-68.5,44.7,-58.4Z" transform="translate(100 100)"/></svg><span class="teacher__initial">В</span></div>
+  <div class="teacher__body"><span class="teacher__lang">английский</span><h3 class="teacher__name">Валерия</h3><p class="teacher__bio">Опыт более 7 лет. Киевский национальный лингвистический университет. Общеразговорный курс, корпоративные занятия, IT, business. Требовательная, когда нужно строгая и очень терпеливая.</p><button class="teacher__more" type="button">Читать полностью</button></div>
+</article><article class="teacher" data-tags="spanish" data-tilt="5">
+  <div class="teacher__avatar" style="--av:#8f78ff"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path fill="#0d0b1f" d="M44.7,-58.4C57.2,-48.3,66.1,-33.9,70.6,-17.8C75.1,-1.7,75.2,16.1,67.6,29.9C60,43.7,44.6,53.5,28.4,60.8C12.2,68.1,-4.8,72.9,-21.6,69.6C-38.4,66.3,-55,54.9,-64.6,39.3C-74.2,23.7,-76.8,3.9,-72.2,-13.6C-67.6,-31.1,-55.8,-46.3,-41.4,-56.1C-27,-65.9,-10,-70.3,4.7,-75.9C19.4,-81.5,32.2,-68.5,44.7,-58.4Z" transform="translate(100 100)"/></svg><span class="teacher__native">Носитель языка</span><span class="teacher__initial">Х</span></div>
+  <div class="teacher__body"><span class="teacher__lang">испанский</span><h3 class="teacher__name">Хоусе</h3><p class="teacher__bio">Носитель языка, опыт более 3 лет. Строит программу вокруг целей студента для самого быстрого результата. Акцент на грамматике и речи.</p><button class="teacher__more" type="button">Читать полностью</button></div>
+</article><article class="teacher" data-tags="french" data-tilt="5">
+  <div class="teacher__avatar" style="--av:#4fd1ff"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path fill="#0d0b1f" d="M44.7,-58.4C57.2,-48.3,66.1,-33.9,70.6,-17.8C75.1,-1.7,75.2,16.1,67.6,29.9C60,43.7,44.6,53.5,28.4,60.8C12.2,68.1,-4.8,72.9,-21.6,69.6C-38.4,66.3,-55,54.9,-64.6,39.3C-74.2,23.7,-76.8,3.9,-72.2,-13.6C-67.6,-31.1,-55.8,-46.3,-41.4,-56.1C-27,-65.9,-10,-70.3,4.7,-75.9C19.4,-81.5,32.2,-68.5,44.7,-58.4Z" transform="translate(100 100)"/></svg><span class="teacher__initial">А</span></div>
+  <div class="teacher__body"><span class="teacher__lang">французский</span><h3 class="teacher__name">Анаит</h3><p class="teacher__bio">МГУ, опыт более 4 лет. Подготовка к DELF, французский для дипломатов. Помогает каждому найти «своё» в языке.</p><button class="teacher__more" type="button">Читать полностью</button></div>
+</article><article class="teacher" data-tags="german" data-tilt="5">
+  <div class="teacher__avatar" style="--av:#ff6b4a"><svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path fill="#0d0b1f" d="M44.7,-58.4C57.2,-48.3,66.1,-33.9,70.6,-17.8C75.1,-1.7,75.2,16.1,67.6,29.9C60,43.7,44.6,53.5,28.4,60.8C12.2,68.1,-4.8,72.9,-21.6,69.6C-38.4,66.3,-55,54.9,-64.6,39.3C-74.2,23.7,-76.8,3.9,-72.2,-13.6C-67.6,-31.1,-55.8,-46.3,-41.4,-56.1C-27,-65.9,-10,-70.3,4.7,-75.9C19.4,-81.5,32.2,-68.5,44.7,-58.4Z" transform="translate(100 100)"/></svg><span class="teacher__initial">Л</span></div>
+  <div class="teacher__body"><span class="teacher__lang">немецкий</span><h3 class="teacher__name">Лариса</h3><p class="teacher__bio">Опыт 12 лет. Общеразговорный курс, business, подготовка к Goethe-Zertifikat, DaF и государственным экзаменам. Дисциплина, креативность и дружелюбие.</p><button class="teacher__more" type="button">Читать полностью</button></div>
+</article></div>
+  </div>
+</section>
+
+<section class="section section--paper" id="reviews"><div class="container">
+  <div class="section-head section-head--split">
+    <div><span class="eyebrow" data-reveal="up">Отзывы</span><h2 class="h-l" data-split style="margin-top:18px">Отзывы о нас</h2></div>
+    <div class="flex between center wrap gap"><p class="lead" data-reveal="up">Тысячи студентов уже заговорили — вот что они рассказывают.</p>
+      <div class="slider__nav" data-reveal="up"><button class="slider__btn" type="button" data-prev aria-label="Назад"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="slider__btn" type="button" data-next aria-label="Вперёд"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  </div>
+</div>
+<div class="slider" data-reveal="up" style="padding-left:max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)))">
+  <div class="slider__viewport" data-cursor="Тяни"><div class="slider__track"><div class="slider__slide"><article class="review">
+  <div class="review__stars">★★★★★</div>
+  <p class="review__text">Совмещаю медицинскую практику с преподаванием иностранцам. Времени на репетиторов не было — нашла BeBest. Улучшила уровень, освоила медицинскую терминологию. Посоветовала курсы племяннику — они и для детей тоже.</p>
+  <div class="review__who"><span class="review__ava" style="background:#d7ff3d">В</span><div><div class="review__name">Валентина Роднина</div><div class="review__meta">врач · 17.01.2021</div></div></div>
+</article></div><div class="slider__slide"><article class="review">
+  <div class="review__stars">★★★★★</div>
+  <p class="review__text">Пришлось с дочерью уехать за границу и столкнуться с языковым барьером. Интенсив для начинающих дал превосходные базовые навыки — общение с иностранцами даётся всё легче.</p>
+  <div class="review__who"><span class="review__ava" style="background:#8f78ff">В</span><div><div class="review__name">Виктория Калинина</div><div class="review__meta">ветеринар · 23.09.2021</div></div></div>
+</article></div><div class="slider__slide"><article class="review">
+  <div class="review__stars">★★★★★</div>
+  <p class="review__text">Сына пригласили в футбольную школу в Эстонии. С BeBest он уже свободно общается на английском. Методика нравится и мне, и ребёнку — я и сама подучила грамматику.</p>
+  <div class="review__who"><span class="review__ava" style="background:#4fd1ff">О</span><div><div class="review__name">Ольга Петрова</div><div class="review__meta">предприниматель · 22.09.2022</div></div></div>
+</article></div><div class="slider__slide"><article class="review">
+  <div class="review__stars">★★★★★</div>
+  <p class="review__text">Друзья подарили путешествие по Европе, а языковой барьер не давал покоя. Теперь чувствую себя увереннее, и грамматика с их методикой совсем не сложная.</p>
+  <div class="review__who"><span class="review__ava" style="background:#ff6b4a">Д</span><div><div class="review__name">Дания Искандерова</div><div class="review__meta">пенсионерка · 02.01.2021</div></div></div>
+</article></div><div class="slider__slide"><article class="review">
+  <div class="review__stars">★★★★★</div>
+  <p class="review__text">Работаю на ресепшене. В сравнении с прошлым опытом эффективность выше: вспомнила то, что учила, и усовершенствовала базовые навыки.</p>
+  <div class="review__who"><span class="review__ava" style="background:#ff5fa2">К</span><div><div class="review__name">Катерина Гусак</div><div class="review__meta">администратор отеля · 29.12.2021</div></div></div>
+</article></div><div class="slider__slide"><article class="review">
+  <div class="review__stars">★★★★★</div>
+  <p class="review__text">Дочь в 10 классе, готовится к поступлению. После курса она свободнее общается с родственниками из Америки — они сами отметили прогресс.</p>
+  <div class="review__who"><span class="review__ava" style="background:#ffd23d">А</span><div><div class="review__name">Айсуле Куняшова</div><div class="review__meta">продавец · 19.12.2021</div></div></div>
+</article></div><div class="slider__slide"><article class="review">
+  <div class="review__stars">★★★★★</div>
+  <p class="review__text">Освоил не только базу, но и профессиональную морскую лексику и грамматические структуры. Индивидуальный онлайн-формат — очень удобно.</p>
+  <div class="review__who"><span class="review__ava" style="background:#3ddc84">А</span><div><div class="review__name">Амир Серикбеков</div><div class="review__meta">курсант морской академии · 20.07.2022</div></div></div>
+</article></div><div class="slider__slide"><article class="review">
+  <div class="review__stars">★★★★★</div>
+  <p class="review__text">Карьерный рост требовал английский «на вчера». Благодаря коммуникативной методике и интенсивности быстро преодолеваю языковой барьер.</p>
+  <div class="review__who"><span class="review__ava" style="background:#d7ff3d">Д</span><div><div class="review__name">Денис Довлатов</div><div class="review__meta">менеджер · 27.09.2021</div></div></div>
+</article></div><div class="slider__slide"><article class="review">
+  <div class="review__stars">★★★★★</div>
+  <p class="review__text">Для меня BeBest — спасение. Прохожу интенсив с нуля: уже понимаю переписку с иностранцами и могу ответить. Эффективность налицо.</p>
+  <div class="review__who"><span class="review__ava" style="background:#8f78ff">Н</span><div><div class="review__name">Наталья Кутуз</div><div class="review__meta">домохозяйка · 31.03.2021</div></div></div>
+</article></div></div></div>
+  <div class="container" style="padding-left:0"><div class="slider__progress"><i></i></div></div>
+</div>
+</section>
+
+<section class="section--tight"><div class="marquee marquee--big" data-mspeed="0.5" data-dir="left" aria-hidden="true"><div class="marquee__track"><div class="marquee__group"><span class="marquee__item">English<svg class="marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee__item">Deutsch<svg class="marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee__item">Español<svg class="marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee__item">Italiano<svg class="marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee__item">Français<svg class="marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee__item">Português<svg class="marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span><span class="marquee__item">Polski<svg class="marquee__star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></span></div></div></div></section>
+
+<section class="section">
+  <div class="container grid grid-2" style="gap:clamp(40px,6vw,100px);align-items:start">
+    <div style="position:sticky;top:120px" class="flex" >
+      <div class="flex" style="flex-direction:column;gap:22px">
+        <span class="eyebrow" data-reveal="up">FAQ</span>
+        <h2 class="h-l" data-split>Часто задаваемые вопросы</h2>
+        <p class="lead" data-reveal="up">Не нашли ответ? Напишите нам — ответим за пару минут.</p>
+        <div class="flex wrap gap" data-reveal="up"><a class="btn btn--ghost" href="faq.html" ><span class="btn__text"><span>Все вопросы</span><span>Все вопросы</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn " href="https://wa.me/34611586216?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D1%80%D0%BE%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20BeBest%20%D0%B8%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D1%8B%D0%B9%20%D1%83%D1%80%D0%BE%D0%BA." target="_blank" rel="noopener"><span class="btn__text"><span>WhatsApp</span><span>WhatsApp</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6A11.8 11.8 0 0 0 20.5 3.5zM12 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.6zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z" fill="currentColor" stroke="none"/></svg></span></a></div>
+      </div>
+    </div>
+    <div class="accordion" data-single data-stagger><div class="acc"><button class="acc__head" type="button" aria-expanded="false">Сколько длится занятие?<span class="acc__icon"></span></button>
+<div class="acc__body"><div><p>Групповое занятие длится 90 минут, индивидуальное — 50 минут. Расписание подбирается под вас: уроки проводим круглосуточно.</p><p class="acc__by">Отвечает: основательница школы Валентина Залевская</p></div></div></div><div class="acc"><button class="acc__head" type="button" aria-expanded="false">Сколько стоит обучение?<span class="acc__icon"></span></button>
+<div class="acc__body"><div><p>Стоимость зависит от тарифа: BASE — от 6 472 ₸ за урок, OPTIMAL — от 7 397 ₸, PREMIUM — от 10 633 ₸. Первый урок — бесплатный.</p></div></div></div><div class="acc"><button class="acc__head" type="button" aria-expanded="false">Чем отличаются тарифные планы?<span class="acc__icon"></span></button>
+<div class="acc__body"><div><p>Опытом преподавателя и сервисом. BASE — сертифицированный преподаватель с опытом до 2 лет и фиксированное расписание. OPTIMAL — преподаватель с международными сертификатами (TESOL, TKT) и стажем от 5 лет, гибкий график. PREMIUM — ведущие преподаватели с опытом 10+ лет, носители языка или специалисты, живущие в стране языка, и индивидуальное сопровождение.</p></div></div></div><div class="acc"><button class="acc__head" type="button" aria-expanded="false">Какие языки преподаются в школе?<span class="acc__icon"></span></button>
+<div class="acc__body"><div><p>Английский, немецкий, испанский, итальянский, французский, португальский и польский. Также есть курс математики для школьников.</p></div></div></div><div class="acc"><button class="acc__head" type="button" aria-expanded="false">Сколько человек обучается в группе?<span class="acc__icon"></span></button>
+<div class="acc__body"><div><p>Мы проводим индивидуальные занятия, мини-группы на 2–4 студента и группы до 8 человек.</p></div></div></div><div class="acc"><button class="acc__head" type="button" aria-expanded="false">Что такое разговорные клубы (speaking clubs)?<span class="acc__icon"></span></button>
+<div class="acc__body"><div><p>Еженедельные живые встречи для практики речи с преподавателями и носителями языка. Клубы проходят для разных уровней — это лучший способ снять языковой барьер.</p></div></div></div></div>
+  </div>
+</section>
+
+<section class="section section--lime" id="trial">
+  <div class="container grid grid-2 center" style="gap:clamp(30px,6vw,90px)">
+    <div class="flex" style="flex-direction:column;gap:20px">
+      <span class="eyebrow" data-reveal="up">Бесплатно · онлайн · в удобное время</span>
+      <h2 class="h-xl" data-split>Запишитесь на пробное занятие</h2>
+      <p class="lead" style="color:rgba(13,11,31,.7)" data-reveal="up">…и попробуйте обучение на практике!</p>
+    </div>
+    <form class="form js-lead-form card" style="background:var(--ink);color:var(--paper);border:0" novalidate data-reveal="up">
+      <div class="field"><input id="f-name" name="name" type="text" placeholder=" " autocomplete="name"><label for="f-name">Ваше имя</label></div>
+      <div class="field"><input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel"><label for="f-phone">Телефон / WhatsApp</label></div>
+      <div class="field"><select id="f-lang" name="lang"><option value="Английский">Английский</option><option value="Немецкий">Немецкий</option><option value="Испанский">Испанский</option><option value="Итальянский">Итальянский</option><option value="Французский">Французский</option><option value="Португальский">Португальский</option><option value="Польский">Польский</option><option value="Математика">Математика</option></select><label for="f-lang">Язык</label></div>
+      <button class="btn btn--block" type="submit"><span class="btn__text"><span>Попробовать бесплатно</span><span>Попробовать бесплатно</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <p class="form__note">Нажимая «Попробовать бесплатно», вы принимаете <a href="terms.html">условия обслуживания</a>.</p>
     </form>
-  </dialog>
+  </div>
+</section>
 
-  <dialog class="video-modal" id="videoModal">
-    <div class="video-modal__top"><strong id="videoTitle">Відео Visual360</strong><div><a id="videoSourceLink" href="https://www.youtube.com/@visual360_studio" target="_blank" rel="noreferrer">Відкрити на YouTube <svg aria-hidden="true"><use href="#i-external"/></svg></a><button type="button" data-close-dialog aria-label="Закрити відео"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div></div>
-    <div class="video-frame" id="videoFrame"></div>
-  </dialog>
+<section style="padding:60px 0 20px;overflow:hidden">
+  <div class="marquee marquee--tape alt" data-mspeed="0.6" data-dir="right" aria-hidden="true"><div class="marquee__track"><div class="marquee__group"><span class="marquee__item">Ищем преподавателей!</span><span class="marquee__item">Немецкий</span><span class="marquee__item">Испанский</span><span class="marquee__item">Итальянский</span><span class="marquee__item">Французский</span><span class="marquee__item">Английский</span><span class="marquee__item">Португальский</span><span class="marquee__item">Присоединяйся к команде BeBest</span></div></div></div>
+  <div class="container" style="text-align:center;margin-top:50px" data-reveal="up"><a class="btn btn--ghost" href="vacancies.html" ><span class="btn__text"><span>Вакансии</span><span>Вакансии</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+</section>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
-  <script src="script.js"></script>
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow" data-reveal="up">Онлайн-школа в Казахстане</span><h2 class="h-m" data-reveal="up">Онлайн-школа английского языка BeBest</h2></div>
+    <div class="grid grid-2 muted" data-reveal="up" style="font-size:15px">
+      <p>BeBest — онлайн-школа английского в Казахстане. Мы помогаем студентам овладеть языком на уровне, позволяющем свободно и уверенно использовать его в повседневной жизни, образовании и карьере. Индивидуальный подход, компетентные преподаватели, интерактивные уроки и детальная обратная связь делают обучение комфортным и эффективным.</p>
+      <p>Гибкий формат позволяет выбрать оптимальное время и темп. На инновационной платформе студенты занимаются с преподавателем в реальном времени, обмениваются материалами и заданиями, а библиотека видеоуроков и тестов помогает закреплять знания и отслеживать прогресс самостоятельно.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="flex" style="flex-direction:column;gap:22px" data-reveal="up">
+        <a class="logo" href="index.html" aria-label="BeBest School — на главную"><svg class="logo__mark" viewBox="0 0 42 42" aria-hidden="true"><g class="spin"><circle cx="21" cy="21" r="19.5" fill="none" stroke="#d7ff3d" stroke-width="1.5" stroke-dasharray="2 4.2"/></g><circle cx="21" cy="21" r="14" fill="#d7ff3d"/><path d="M16 13.5h6.2c3 0 4.7 1.4 4.7 3.6 0 1.5-.8 2.6-2.2 3.1 1.8.4 2.9 1.7 2.9 3.5 0 2.6-2 4.3-5.2 4.3H16zm3.4 5.8h2.4c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-2.4zm0 6.1h2.8c1.4 0 2.2-.6 2.2-1.7s-.8-1.8-2.2-1.8h-2.8z" fill="#0d0b1f"/></svg><span>Be<b>Best</b></span></a>
+        <p class="muted" style="max-width:340px">Онлайн-школа английского, немецкого, испанского, итальянского, французского, португальского и польского языков для взрослых, детей и компаний.</p>
+        <div class="socials">
+  <a class="social" href="https://wa.me/34611586216?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D1%80%D0%BE%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20BeBest%20%D0%B8%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D1%8B%D0%B9%20%D1%83%D1%80%D0%BE%D0%BA." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6A11.8 11.8 0 0 0 20.5 3.5zM12 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.6zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z" fill="currentColor" stroke="none"/></svg></a>
+  <a class="social" href="https://t.me/BBspecialoffer_bot" target="_blank" rel="noopener" aria-label="Telegram"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM9.6 14.4l-.4 3.9-1.4-4.6 10.4-6.6z" fill="currentColor" stroke="none"/></svg></a>
+  <a class="social" href="https://www.instagram.com/be_best_school/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+  <a class="social" href="https://www.facebook.com/school.Bebest" target="_blank" rel="noopener" aria-label="Facebook"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8a0 0 0 0 1 0 0z"/></svg></a>
+</div>
+      </div>
+      <div data-reveal="up" style="--d:.1s"><h4 class="footer__title">Языки</h4><div class="footer__links"><a href="languages/english.html">Английский</a><a href="languages/german.html">Немецкий</a><a href="languages/spanish.html">Испанский</a><a href="languages/italian.html">Итальянский</a><a href="languages/french.html">Французский</a><a href="languages/portuguese.html">Португальский</a><a href="languages/polish.html">Польский</a><a href="courses/kursy-matematiki.html">Математика</a></div></div>
+      <div data-reveal="up" style="--d:.2s"><h4 class="footer__title">Школа</h4><div class="footer__links"><a href="about.html">О школе BeBest</a><a href="teachers.html">Преподаватели</a><a href="courses.html">Каталог курсов</a><a href="exercises.html">Упражнения</a><a href="blog.html">Блог</a><a href="vacancies.html">Вакансии</a><a href="price.html">Цены</a><a href="faq.html">FAQ</a></div></div>
+      <div data-reveal="up" style="--d:.3s"><h4 class="footer__title">Отдел продаж</h4>
+        <div class="footer__links">
+          <a href="tel:+77479150579">+7 747 915 05 79</a><span class="muted" style="font-size:13px;margin-top:-8px">только звонки</span>
+          <a href="mailto:clients@bebestschool.com">clients@bebestschool.com</a>
+          <a href="https://wa.me/34611586216?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D1%80%D0%BE%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20BeBest%20%D0%B8%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D1%8B%D0%B9%20%D1%83%D1%80%D0%BE%D0%BA." target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://t.me/BBspecialoffer_bot" target="_blank" rel="noopener">Telegram-бот</a>
+          <span class="muted" style="font-size:13px">Ежедневно 10:00–19:00<br>Уроки — круглосуточно</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__big" aria-hidden="true">BE BEST</div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> BeBest School. Стань лучшей версией себя.</span>
+      <div class="flex wrap gap"><a href="terms.html">Публичная оферта</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookies Policy</a><a href="legal.html">Legal notice</a></div>
+    </div>
+  </div>
+</footer>
+<a class="fab" href="https://wa.me/34611586216?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D1%80%D0%BE%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20BeBest%20%D0%B8%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D1%8B%D0%B9%20%D1%83%D1%80%D0%BE%D0%BA." target="_blank" rel="noopener" aria-label="Написать в WhatsApp" data-cursor="Чат"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6A11.8 11.8 0 0 0 20.5 3.5zM12 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.6zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z" fill="currentColor" stroke="none"/></svg></a>
+<button class="to-top" type="button" aria-label="Наверх"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="modal" id="lead-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog">
+    <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <aside class="modal__aside">
+      <span class="orb"></span>
+      <span class="eyebrow" style="color:#fff;position:relative">Бесплатно · 0 ₸</span>
+      <h3 id="modal-title">Пробный урок, после которого захочется продолжить</h3>
+      <ul><li>Определим ваш уровень</li><li>Познакомитесь с преподавателем</li><li>Составим план под вашу цель</li><li>До 80 разговорных клубов в подарок*</li></ul>
+      <small style="position:relative;opacity:.75">* при оплате в течение 60 минут после демо-урока</small>
+    </aside>
+    <div class="modal__main">
+      <form class="form js-lead-form" novalidate>
+        <div class="steps-dots"><i class="is-done"></i><i></i><i></i></div>
+        <div class="form-step is-active">
+          <h4 class="h-s">1. Какой язык хотите учить?</h4>
+          <div class="radio-tiles" data-auto><label class="radio-tile"><input type="radio" name="lang" value="Английский" checked><span><img src="assets/img/flags/gb.svg" alt="">Английский</span></label><label class="radio-tile"><input type="radio" name="lang" value="Немецкий"><span><img src="assets/img/flags/de.svg" alt="">Немецкий</span></label><label class="radio-tile"><input type="radio" name="lang" value="Испанский"><span><img src="assets/img/flags/es.svg" alt="">Испанский</span></label><label class="radio-tile"><input type="radio" name="lang" value="Итальянский"><span><img src="assets/img/flags/it.svg" alt="">Итальянский</span></label><label class="radio-tile"><input type="radio" name="lang" value="Французский"><span><img src="assets/img/flags/fr.svg" alt="">Французский</span></label><label class="radio-tile"><input type="radio" name="lang" value="Португальский"><span><img src="assets/img/flags/pt.svg" alt="">Португальский</span></label><label class="radio-tile"><input type="radio" name="lang" value="Польский"><span><img src="assets/img/flags/pl.svg" alt="">Польский</span></label><label class="radio-tile"><input type="radio" name="lang" value="Математика"><span><img src="assets/img/flags/math.svg" alt="">Математика</span></label></div>
+          <button class="link-arrow" type="button" data-next-step>Дальше <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="form-step">
+          <h4 class="h-s">2. Для кого и в каком формате?</h4>
+          <div class="radio-tiles"><label class="radio-tile"><input type="radio" name="who" value="Для себя" checked><span>Для себя</span></label><label class="radio-tile"><input type="radio" name="who" value="Для ребёнка"><span>Для ребёнка</span></label><label class="radio-tile"><input type="radio" name="who" value="Для компании"><span>Для компании</span></label></div>
+          <div class="radio-tiles"><label class="radio-tile"><input type="radio" name="format" value="Индивидуально" checked><span>Индивидуально</span></label><label class="radio-tile"><input type="radio" name="format" value="Мини-группа 2–4"><span>Мини-группа 2–4</span></label><label class="radio-tile"><input type="radio" name="format" value="Группа до 8"><span>Группа до 8</span></label></div>
+          <h4 class="h-s" style="margin-top:6px">Ваш уровень</h4>
+          <div class="radio-tiles"><label class="radio-tile"><input type="radio" name="level" value="С нуля" checked><span>С нуля</span></label><label class="radio-tile"><input type="radio" name="level" value="Базовый"><span>Базовый</span></label><label class="radio-tile"><input type="radio" name="level" value="Средний"><span>Средний</span></label><label class="radio-tile"><input type="radio" name="level" value="Продвинутый"><span>Продвинутый</span></label><label class="radio-tile"><input type="radio" name="level" value="Не знаю"><span>Не знаю</span></label></div>
+          <div class="flex between center"><button class="link-arrow" type="button" data-prev-step><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Назад</button><button class="link-arrow" type="button" data-next-step>Дальше <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="form-step">
+          <h4 class="h-s">3. Куда прислать приглашение?</h4>
+          <div class="field"><input id="m-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="m-name">Ваше имя</label></div>
+          <div class="field"><input id="m-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required><label for="m-phone">Телефон / WhatsApp</label></div>
+          <div class="field"><input id="m-comment" name="comment" type="text" placeholder=" "><label for="m-comment">Цель или удобное время (необязательно)</label></div>
+          <input type="hidden" name="course" value="">
+          <button class="btn btn--block" type="submit"><span class="btn__text"><span>Записаться бесплатно</span><span>Записаться бесплатно</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          <p class="form__note">Нажимая кнопку, вы принимаете <a href="terms.html">условия обслуживания</a> и <a href="privacy.html">политику конфиденциальности</a>.</p>
+          <button class="link-arrow" type="button" data-prev-step><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Назад</button>
+        </div>
+        <div class="form-success">
+          <svg class="form-success__check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#d7ff3d" stroke-width="5"/><path d="M30 52l13 13 27-29" fill="none" stroke="#d7ff3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h4 class="h-m">Заявка готова! 🎉</h4>
+          <p class="muted">Открываем WhatsApp с вашей заявкой — просто нажмите «Отправить», и менеджер подберёт время пробного урока.</p>
+          <a class="btn btn--violet" data-wa href="https://wa.me/34611586216?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D1%80%D0%BE%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20BeBest%20%D0%B8%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D1%8B%D0%B9%20%D1%83%D1%80%D0%BE%D0%BA." target="_blank" rel="noopener"><span class="btn__text"><span>Открыть WhatsApp</span><span>Открыть WhatsApp</span></span><span class="btn__icon"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6A11.8 11.8 0 0 0 20.5 3.5zM12 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.6zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z" fill="currentColor" stroke="none"/></svg></span></a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/cursor.js"></script>
+
 </body>
 </html>
